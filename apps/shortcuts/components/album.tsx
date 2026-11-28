@@ -2,7 +2,6 @@
 
 import { useLocale } from '@repo/i18n/client';
 import { Skeleton } from '@repo/ui/components/skeleton';
-import SuperEllipse from '@repo/ui/components/super-ellipse';
 import { useResponsive } from '@repo/ui/hooks/use-responsive';
 import { cn } from '@repo/ui/lib/utils';
 import { useRef, useState } from 'react';
@@ -33,14 +32,10 @@ const Column = ({
   style,
   items,
   isLoaded,
-  width,
-  height,
   ariaAttributes,
 }: CellComponentProps<{
   items: SelectShortcut[];
   isLoaded: (index: number) => boolean;
-  width: number;
-  height: number;
 }>) => {
   const lang = useLocale().locale as Locale;
   const item = items[columnIndex];
@@ -55,18 +50,13 @@ const Column = ({
       }}
     >
       {isLoaded(columnIndex) ? (
-        <SuperEllipse
-          asChild
-          svgProps={{ width, height: height - 20 /* pb-5 */, n: 10 }}
-        >
-          <ShortcutCard
-            className="block h-full [box-shadow:2px_4px_12px_#00000014] md:hover:[box-shadow:2px_4px_16px_#00000029] md:hover:transform-[scale3d(1.01,1.01,1.01)]"
-            item={item}
-            lang={lang}
-          />
-        </SuperEllipse>
+        <ShortcutCard
+          className="block h-full [box-shadow:2px_4px_12px_#00000014] md:hover:[box-shadow:2px_4px_16px_#00000029] md:hover:transform-[scale3d(1.01,1.01,1.01)]"
+          item={item}
+          lang={lang}
+        />
       ) : (
-        <Skeleton className="h-full w-full rounded-3xl" />
+        <Skeleton className="h-full w-full shortcut-card-corners" />
       )}
     </div>
   );
@@ -197,8 +187,6 @@ function AlbumGrid({
         cellProps={{
           items,
           isLoaded: isItemLoaded,
-          width: itemSize - GAP_SIZE,
-          height,
         }}
         columnCount={itemCount}
         columnWidth={itemSize}

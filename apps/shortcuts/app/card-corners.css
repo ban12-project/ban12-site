@@ -1,0 +1,74 @@
+.shortcut-card-corners {
+  --card-radius: var(--radius-3xl, 1.5rem);
+}
+
+.collection-card-corners {
+  --card-radius: var(--radius-2xl, 1rem);
+}
+
+.shortcut-card-corners,
+.collection-card-corners {
+  border-radius: var(--card-radius);
+
+  /* Fit the tangent and diagonal of a 24pt SwiftUI continuous corner. */
+  --corner-extent: min(50%, calc(var(--card-radius) * 1.52867));
+}
+
+@supports (corner-shape: superellipse(1.712)) {
+  .shortcut-card-corners,
+  .collection-card-corners {
+    border-radius: var(--corner-extent);
+    corner-shape: superellipse(1.712);
+  }
+}
+
+@supports (not (corner-shape: superellipse(1.712))) and
+  (clip-path: polygon(min(1px, 50%) 0, 100% 0, 0 100%)) {
+  .shortcut-card-corners,
+  .collection-card-corners {
+    /* Sample the same quadrant every 15 degrees. Mirror its insets from each
+       edge so resizing a card only changes the length of the straight sides. */
+    --inset-15: calc(var(--corner-extent) * 0.02094);
+    --inset-30: calc(var(--corner-extent) * 0.08407);
+    --inset-45: calc(var(--corner-extent) * 0.19069);
+    --inset-60: calc(var(--corner-extent) * 0.34502);
+    --inset-75: calc(var(--corner-extent) * 0.56182);
+
+    border-radius: 0;
+    clip-path: polygon(
+      var(--corner-extent) 0,
+      calc(100% - var(--corner-extent)) 0,
+      calc(100% - var(--inset-75)) var(--inset-15),
+      calc(100% - var(--inset-60)) var(--inset-30),
+      calc(100% - var(--inset-45)) var(--inset-45),
+      calc(100% - var(--inset-30)) var(--inset-60),
+      calc(100% - var(--inset-15)) var(--inset-75),
+      100% var(--corner-extent),
+      100% calc(100% - var(--corner-extent)),
+      calc(100% - var(--inset-15)) calc(100% - var(--inset-75)),
+      calc(100% - var(--inset-30)) calc(100% - var(--inset-60)),
+      calc(100% - var(--inset-45)) calc(100% - var(--inset-45)),
+      calc(100% - var(--inset-60)) calc(100% - var(--inset-30)),
+      calc(100% - var(--inset-75)) calc(100% - var(--inset-15)),
+      calc(100% - var(--corner-extent)) 100%,
+      var(--corner-extent) 100%,
+      var(--inset-75) calc(100% - var(--inset-15)),
+      var(--inset-60) calc(100% - var(--inset-30)),
+      var(--inset-45) calc(100% - var(--inset-45)),
+      var(--inset-30) calc(100% - var(--inset-60)),
+      var(--inset-15) calc(100% - var(--inset-75)),
+      0 calc(100% - var(--corner-extent)),
+      0 var(--corner-extent),
+      var(--inset-15) var(--inset-75),
+      var(--inset-30) var(--inset-60),
+      var(--inset-45) var(--inset-45),
+      var(--inset-60) var(--inset-30),
+      var(--inset-75) var(--inset-15)
+    );
+  }
+
+  .shortcut-card-corners:focus-visible,
+  .collection-card-corners:focus-visible {
+    outline-offset: -3px;
+  }
+}

@@ -24,7 +24,7 @@ export default function ShortcutCard({
   return (
     <Link
       className={cn(
-        'relative flex-none overflow-hidden rounded-3xl bg-[var(--background-color,#ef4444)] text-zinc-100 transition-all active:brightness-75',
+        'relative flex-none overflow-hidden shortcut-card-corners bg-[var(--background-color,#ef4444)] text-zinc-100 transition-[box-shadow,filter,transform] active:brightness-75',
         className,
       )}
       data-bg-raw={item.backgroundColor}

@@ -1,5 +1,4 @@
 import { Button } from '@repo/ui/components/button';
-import SuperEllipse from '@repo/ui/components/super-ellipse';
 import { cn } from '@repo/ui/lib/utils';
 import { Plus } from 'lucide-react';
 import { notFound } from 'next/navigation';
@@ -71,14 +70,12 @@ export default async function ShortcutAdd({
 
           {legacyNotice}
 
-          <SuperEllipse asChild svgProps={{ width: 176, height: 128, n: 8 }}>
-            <ShortcutCard
-              className="pointer-events-none inline-block h-32 w-44 text-left"
-              href={shortcut.icloud}
-              item={shortcut}
-              lang={lang}
-            />
-          </SuperEllipse>
+          <ShortcutCard
+            className="pointer-events-none inline-block h-32 w-44 text-left"
+            href={shortcut.icloud}
+            item={shortcut}
+            lang={lang}
+          />
         </section>
 
         <footer className="pb-safe-max-8 px-safe-max-6 w-full pt-4 text-lg">
@@ -118,14 +115,12 @@ export default async function ShortcutAdd({
         )}
       >
         <div className="flex items-center gap-4">
-          <SuperEllipse asChild svgProps={{ width: 176, height: 128, n: 8 }}>
-            <ShortcutCard
-              className="pointer-events-none inline-block h-32 w-44 text-left"
-              href={shortcut.icloud}
-              item={shortcut}
-              lang={lang}
-            />
-          </SuperEllipse>
+          <ShortcutCard
+            className="pointer-events-none inline-block h-32 w-44 text-left"
+            href={shortcut.icloud}
+            item={shortcut}
+            lang={lang}
+          />
 
           <div className="space-y-4">
             <h1 className="text-xl font-semibold leading-6">

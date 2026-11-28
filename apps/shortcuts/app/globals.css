@@ -1,4 +1,5 @@
 @import "@repo/ui/globals.css";
+@import "./card-corners.css";
 
 @theme inline {
   --font-sans:
