@@ -56,7 +56,7 @@ const Column = ({
           lang={lang}
         />
       ) : (
-        <Skeleton className="h-full w-full shortcut-card-corners" />
+        <Skeleton className="h-full w-full rounded-3xl shortcut-card-corners" />
       )}
     </div>
   );

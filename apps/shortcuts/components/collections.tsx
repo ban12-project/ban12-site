@@ -22,7 +22,7 @@ export default async function Collections({ lang }: CollectionsProps) {
           key={item.id}
         >
           <Link
-            className="relative block overflow-hidden collection-card-corners transition-[box-shadow,transform] [box-shadow:2px_4px_12px_#00000014] transform-[translateX(var(--container-inset,0))] md:hover:[box-shadow:2px_4px_16px_#00000029] md:hover:transform-[translateX(var(--container-inset,0))_scale3d(1.01,1.01,1.01)]"
+            className="relative block overflow-hidden rounded-2xl collection-card-corners transition-[box-shadow,transform] [box-shadow:2px_4px_12px_#00000014] transform-[translateX(var(--container-inset,0))] md:hover:[box-shadow:2px_4px_16px_#00000029] md:hover:transform-[translateX(var(--container-inset,0))_scale3d(1.01,1.01,1.01)]"
             href={`/collection/${item.id}`}
           >
             <div

@@ -8,8 +8,6 @@
 
 .shortcut-card-corners,
 .collection-card-corners {
-  border-radius: var(--card-radius);
-
   /* Fit the tangent and diagonal of a 24pt SwiftUI continuous corner. */
   --corner-extent: min(50%, calc(var(--card-radius) * 1.52867));
 }

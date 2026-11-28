@@ -18,8 +18,8 @@ export default function AlbumListSkeleton({ num = 2 }: AlbumListSkeletonProps) {
             </div>
           </div>
           <div className="flex h-[148px] gap-3 pb-5">
-            <Skeleton className="h-full w-full shortcut-card-corners" />
-            <Skeleton className="h-full w-full shortcut-card-corners" />
+            <Skeleton className="h-full w-full rounded-3xl shortcut-card-corners" />
+            <Skeleton className="h-full w-full rounded-3xl shortcut-card-corners" />
           </div>
         </div>
       ))}
