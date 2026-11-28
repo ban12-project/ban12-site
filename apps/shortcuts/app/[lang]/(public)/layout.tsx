@@ -1,4 +1,5 @@
 import '#/app/globals.css';
+import '#/app/card-corners.css';
 
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { LocaleProvider } from '@repo/i18n/client';

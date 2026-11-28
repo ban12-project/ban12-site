@@ -1,0 +1,86 @@
+.shortcut-card-corners {
+  --card-radius: var(--radius-3xl, 1.5rem);
+}
+
+.collection-card-corners {
+  --card-radius: var(--radius-2xl, 1rem);
+}
+
+.shortcut-card-corners,
+.collection-card-corners {
+  /* Fit the tangent and diagonal of a 24pt SwiftUI continuous corner. */
+  --corner-extent: min(50%, calc(var(--card-radius) * 1.52867));
+}
+
+@supports (corner-shape: superellipse(1.712)) {
+  .shortcut-card-corners,
+  .collection-card-corners {
+    border-radius: var(--corner-extent);
+    corner-shape: superellipse(1.712);
+  }
+}
+
+@supports (not (corner-shape: superellipse(1.712))) and
+  (clip-path: shape(from 0 0, curve to 1px 1px with 0 1px / 1px 0, close)) {
+  .shortcut-card-corners,
+  .collection-card-corners {
+    /* The three cubic segments of one SwiftUI continuous corner, normalized
+       to its tangent extent. Mirror them at each edge to keep the radius fixed. */
+    --edge-1: calc(var(--corner-extent) * 0.712053);
+    --edge-2: calc(var(--corner-extent) * 0.568082);
+    --join-x: calc(var(--corner-extent) * 0.413102);
+    --join-y: calc(var(--corner-extent) * 0.049005);
+    --bend-x: calc(var(--corner-extent) * 0.243889);
+    --bend-y: calc(var(--corner-extent) * 0.110592);
+
+    --far-extent: calc(100% - var(--corner-extent));
+    --far-edge-1: calc(100% - var(--edge-1));
+    --far-edge-2: calc(100% - var(--edge-2));
+    --far-join-x: calc(100% - var(--join-x));
+    --far-join-y: calc(100% - var(--join-y));
+    --far-bend-x: calc(100% - var(--bend-x));
+    --far-bend-y: calc(100% - var(--bend-y));
+
+    border-radius: 0;
+    clip-path: shape(
+      from var(--corner-extent) 0,
+      hline to var(--far-extent),
+      curve to var(--far-join-x) var(--join-y) with var(--far-edge-1) 0 /
+      var(--far-edge-2) 0,
+      curve to var(--far-join-y) var(--join-x) with var(--far-bend-x)
+        var(--bend-y) /
+      var(--far-bend-y) var(--bend-x),
+      curve to 100% var(--corner-extent) with 100% var(--edge-2) /
+      100% var(--edge-1),
+      vline to var(--far-extent),
+      curve to var(--far-join-y) var(--far-join-x) with 100% var(--far-edge-1) /
+      100% var(--far-edge-2),
+      curve to var(--far-join-x) var(--far-join-y) with var(--far-bend-y)
+        var(--far-bend-x) /
+      var(--far-bend-x) var(--far-bend-y),
+      curve to var(--far-extent) 100% with var(--far-edge-2) 100% /
+      var(--far-edge-1) 100%,
+      hline to var(--corner-extent),
+      curve to var(--join-x) var(--far-join-y) with var(--edge-1) 100% /
+      var(--edge-2) 100%,
+      curve to var(--join-y) var(--far-join-x) with var(--bend-x)
+        var(--far-bend-y) /
+      var(--bend-y) var(--far-bend-x),
+      curve to 0 var(--far-extent) with 0 var(--far-edge-2) /
+      0 var(--far-edge-1),
+      vline to var(--corner-extent),
+      curve to var(--join-y) var(--join-x) with 0 var(--edge-1) /
+      0 var(--edge-2),
+      curve to var(--join-x) var(--join-y) with var(--bend-y) var(--bend-x) /
+      var(--bend-x) var(--bend-y),
+      curve to var(--corner-extent) 0 with var(--edge-2) 0 /
+      var(--edge-1) 0,
+      close
+    );
+  }
+
+  .shortcut-card-corners:focus-visible,
+  .collection-card-corners:focus-visible {
+    outline-offset: -3px;
+  }
+}
