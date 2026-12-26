@@ -102,6 +102,27 @@
       "skillPath": "skills/react-view-transitions/SKILL.md",
       "computedHash": "c8952fc9127fa0564d0cb71dccb4215a5608ac933b5831104f09173a97a46f85"
     },
+    "vgpu": {
+      "commit": "c68f39bbd0ff9e0dbb24a4528b70328732c0b3b4",
+      "computedHash": "d9afe5984947096c55200a214345e826b8070559bf8a177514fdd02901562daf",
+      "skillPath": "skills/vgpu/SKILL.md",
+      "source": "vercel-labs/vgpu",
+      "sourceType": "github"
+    },
+    "vgpu-agent-flow": {
+      "commit": "c68f39bbd0ff9e0dbb24a4528b70328732c0b3b4",
+      "computedHash": "9599399ff0c3bfdc699dcef2c43c5c56bbe24f8ad90aac077159ecae7e506d3b",
+      "skillPath": ".claude/skills/vgpu-agent-flow/SKILL.md",
+      "source": "vercel-labs/vgpu",
+      "sourceType": "github"
+    },
+    "visual-explainer": {
+      "commit": "c68f39bbd0ff9e0dbb24a4528b70328732c0b3b4",
+      "computedHash": "2b3eda9707a419798936975ba7896034b1169c5fa984fd529e8524fbddec9a4b",
+      "skillPath": ".claude/skills/visual-explainer/SKILL.md",
+      "source": "vercel-labs/vgpu",
+      "sourceType": "github"
+    },
     "web-design-guidelines": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",

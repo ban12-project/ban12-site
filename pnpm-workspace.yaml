@@ -63,12 +63,14 @@ allowBuilds:
   "@sentry/cli": true
   "@tailwindcss/oxide": true
   "@vercel/speed-insights": true
+  "@vgpu/adapter-node": false
   better-sqlite3: true
   bufferutil: true
   esbuild: true
   protobufjs: true
   sharp: true
   wasm-pack: true
+  webgpu: false
   workerd: true
 
 overrides:

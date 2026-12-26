@@ -6,6 +6,9 @@
     "dev": "next dev --port 3018",
     "build": "next build",
     "test:camera": "node --experimental-strip-types --test tests/camera.test.ts",
+    "assets:film": "node --experimental-strip-types scripts/film/assets.ts",
+    "render:film": "node --experimental-strip-types scripts/film/render.ts",
+    "export:film": "node --experimental-strip-types scripts/film/advert.ts",
     "lint": "biome check --write app tests scripts next.config.ts playwright.config.ts postcss.config.mjs package.json tsconfig.json biome.json",
     "type-check": "next typegen && tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
@@ -23,7 +26,8 @@
     "next": "catalog:",
     "qrcode.react": "^4.2.0",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "vgpu": "0.7.1"
   },
   "devDependencies": {
     "@next/playwright": "16.5.3",
@@ -34,6 +38,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@vgpu/wgsl": "0.7.1",
     "postcss": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:"

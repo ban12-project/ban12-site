@@ -19,6 +19,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ChevronsDown,
   QrCode,
   Truck,
 } from 'lucide-react';
@@ -81,6 +82,14 @@ function Gallery({ priority }: { priority: boolean }) {
         >
           <ChevronRight size={19} />
         </CarouselNext>
+        <SiteLink
+          className="absolute top-2 left-2 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-forest/90 px-3.5 text-xs font-semibold tracking-wide text-paper hover:bg-forest max-[409px]:left-1/2 max-[409px]:-translate-x-1/2 nav:top-4 nav:left-4 nav:text-sm"
+          href="#film"
+          data-umami-event="film_gallery"
+        >
+          <ChevronsDown size={16} />
+          看果肉与装箱
+        </SiteLink>
         <span className="pointer-events-none absolute right-3 bottom-3 rounded-[3px] bg-[#1d2419b8] px-2 py-1 text-xs tracking-wider text-[#fff8e7]">
           示意图 · 非本批实拍
         </span>

@@ -638,3 +638,146 @@
     @apply pointer-events-none aria-pressed:text-forest after:hidden;
   }
 }
+
+/* The shader frames the actual viewport. Only static chapter photos need
+   to be cropped. Keep the pin distance independent of mobile browser chrome. */
+.film-track {
+  height: calc(100dvh + clamp(2300px, 460svh, 5000px));
+  [data-fill] {
+    transform: scaleX(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    height: 100dvh;
+    [aria-current="step"] [data-fill] {
+      transform: scaleX(1);
+    }
+  }
+  @variant no-script {
+    height: 100dvh;
+  }
+}
+.citrus-film {
+  height: 100dvh;
+  .film-light {
+    background:
+      linear-gradient(0deg, #110e08d6 0%, #110e0873 12%, transparent 29%),
+      linear-gradient(90deg, #15150cd4, #1c150973 27%, transparent 57%);
+  }
+  .film-caption {
+    top: 47%;
+    left: 7%;
+    gap: 5svh;
+    translate: 0 -50%;
+    text-shadow: 0 2px 16px #1e10082e;
+  }
+  .film-title {
+    margin-block: 2.6svh 2svh;
+    font-size: clamp(42px, min(5.45vw, 10svh), 120px);
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+  }
+  @media (min-aspect-ratio: 17 / 10) {
+    .film-still {
+      max-width: 170svh;
+      margin-right: 0;
+      mask-image: linear-gradient(90deg, transparent, black 29%);
+    }
+  }
+  @media (orientation: landscape) and (max-aspect-ratio: 3 / 2) {
+    .film-still {
+      max-height: 66.67vw;
+      mask-image: linear-gradient(transparent, black 15% 82%, transparent);
+    }
+  }
+  @media (orientation: portrait) {
+    .film-still {
+      max-height: 184vw;
+    }
+    .film-light {
+      background: linear-gradient(
+        #1b160bbd,
+        #130c0661 19%,
+        transparent 35%,
+        transparent 64%,
+        #130d0675 77%,
+        #110c06ee
+      );
+    }
+    .film-caption {
+      inset: 8% 0 17%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      translate: none;
+      text-align: center;
+    }
+    .film-title {
+      margin-block: 1.6svh;
+      font-size: clamp(34px, min(6svh, 11.5vw), 78px);
+    }
+    .film-buy {
+      margin-top: auto;
+    }
+  }
+  @media (max-aspect-ratio: 25 / 46) {
+    .film-still {
+      mask-image: linear-gradient(transparent, black 16% 79%, transparent);
+    }
+  }
+  @media (orientation: portrait) and (min-aspect-ratio: 2 / 3) {
+    .film-still {
+      max-width: 66.67svh;
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        black 12% 88%,
+        transparent
+      );
+    }
+    .film-caption {
+      top: 5%;
+      bottom: max(15%, 115px);
+    }
+  }
+  @media (max-height: 645px) and (orientation: portrait) {
+    .film-caption {
+      top: 5%;
+      bottom: 17%;
+    }
+    .film-footer {
+      bottom: 2%;
+    }
+    .film-buy {
+      min-height: 40px;
+      padding-block: 8px;
+    }
+  }
+  @media (max-height: 600px) and (orientation: landscape) {
+    .film-title {
+      font-size: 9svh;
+    }
+    .film-caption {
+      top: 39%;
+      gap: 4svh;
+    }
+    .film-buy {
+      min-height: 40px;
+      padding-block: 8px;
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 700px) and (orientation: landscape) {
+    .film-caption {
+      left: 5%;
+    }
+    .film-buy {
+      gap: 6px;
+      padding-inline: 13px;
+      font-size: 12px;
+      letter-spacing: normal;
+    }
+    .film-footer {
+      bottom: 2%;
+    }
+  }
+}

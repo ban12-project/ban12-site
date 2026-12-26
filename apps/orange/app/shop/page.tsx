@@ -1,6 +1,7 @@
 import { Camera, PackageOpen, ShoppingBag } from 'lucide-react';
 import { SiteLink } from '../campaign';
 import { fullListing, unitPrices } from '../catalog';
+import { FruitFilm } from '../film';
 import { pageMetadata, Schema } from '../metadata';
 import Product from '../product';
 import { Questions } from '../questions';
@@ -64,6 +65,7 @@ export default function ShopPage() {
             </SiteLink>
           </div>
         </section>
+        <FruitFilm standalone />
         <Questions />
       </main>
       <Footer />
