@@ -172,7 +172,7 @@ function ItemCode({
         collisionPadding={12}
         className="preview-card w-[220px] text-center"
       >
-        <strong className="mb-2 block text-sm text-forest">用闲鱼扫一扫</strong>
+        <strong className="mb-2 block text-sm text-leaf">用闲鱼扫一扫</strong>
         {code}
         <div className="mt-2 text-[13px] text-caption">
           请在闲鱼选 <b className="text-rust">{pack.name}</b>
@@ -213,7 +213,7 @@ export default function Product({
             奉节脐橙
           </Title>
           {(ready ? pack.price !== null : fullListing) && (
-            <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-forest max-[361px]:text-xs xs:gap-[7px] xs:text-[15px]">
+            <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-leaf max-[361px]:text-xs xs:gap-[7px] xs:text-[15px]">
               <Truck size={17} /> 奉节发货 · 全国包邮
             </span>
           )}
@@ -313,7 +313,7 @@ export default function Product({
             </div>
           ) : pack.href ? (
             <>
-              <p className="mb-2 text-sm leading-relaxed text-forest">
+              <p className="mb-2 text-sm leading-relaxed text-leaf">
                 {ready ? (
                   <>
                     到闲鱼后请重新选择「<b>{pack.name}</b>」

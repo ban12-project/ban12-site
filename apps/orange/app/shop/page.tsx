@@ -14,7 +14,7 @@ export default function ShopPage() {
       <SiteHeader current="shop" />
       <main>
         <Schema path="/shop" />
-        <div className="bg-[linear-gradient(#fff2dcb8,var(--color-paper)),linear-gradient(90deg,transparent,#fff2dcd9_60%),url(/grove.webp)] bg-cover bg-position-[center_55%]">
+        <div className="bg-[linear-gradient(#fff2dcb8,var(--color-paper)),linear-gradient(90deg,transparent,#fff2dcd9_60%),url(/grove.webp)] dark:bg-[linear-gradient(#131c19c9,var(--color-surface)),linear-gradient(90deg,transparent,#131c19e6_60%),url(/grove.webp)] bg-cover bg-position-[center_55%]">
           <Product standalone />
         </div>
         <section

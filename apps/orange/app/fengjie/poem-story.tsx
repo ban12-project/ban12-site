@@ -80,7 +80,7 @@ function Background({ reading }: { reading: Reading }) {
     <div className="text-left text-ink">
       {reading.sections.map(([heading, text]) => (
         <section key={heading} className="mb-5">
-          <h4 className="mb-1 text-lg font-bold tracking-wide text-forest">
+          <h4 className="mb-1 text-lg font-bold tracking-wide text-leaf">
             {heading}
           </h4>
           <p className="mb-0 text-[15px] leading-[1.87] tracking-normal">
@@ -131,14 +131,14 @@ function StoryDialog({
       className="w-[min(94vw,1160px)] max-w-none overscroll-contain motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-out starting:opacity-0"
     >
       <div>
-        <div className="sticky top-0 z-1 flex items-center justify-between gap-1 border-b border-rule bg-paper py-1 pr-1 pl-4 md:py-2 md:pr-4 md:pl-7">
+        <div className="sticky top-0 z-1 flex items-center justify-between gap-1 border-b border-rule bg-surface py-1 pr-1 pl-4 md:py-2 md:pr-4 md:pl-7">
           <div className="text-lg font-bold md:text-2xl">
             <span className="mr-1 text-[0.72em] text-rust">{poem.author}</span>
             《{poem.title}》
           </div>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full -outline-offset-4 hover:bg-forest/5"
+            className="grid size-11 place-items-center rounded-full -outline-offset-4 hover:bg-leaf/5"
             aria-label="关闭"
             onClick={() => dialog.ref.current?.close()}
           >
@@ -165,7 +165,7 @@ function StoryDialog({
                 </a>
               </figcaption>
             </figure>
-            <div className="mt-1 text-center text-[clamp(15px,4.4vw,21px)] leading-[1.95] text-forest nav:text-[clamp(18px,1.65vw,21px)]">
+            <div className="mt-1 text-center text-[clamp(15px,4.4vw,21px)] leading-[1.95] text-leaf nav:text-[clamp(18px,1.65vw,21px)]">
               {poem.lines.map(({ text }) => (
                 <div key={text}>{text}</div>
               ))}

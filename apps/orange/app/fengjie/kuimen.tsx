@@ -134,7 +134,7 @@ export function Kuimen({
 
   return (
     <div
-      className="group/crossing relative isolate flex size-full flex-col overflow-hidden text-center"
+      className="group/crossing dark:after:absolute dark:after:inset-0 dark:after:-z-1 dark:after:bg-[linear-gradient(#0b1c19e6,#0b1c19c9_32%,#0b1c1926_62%)] relative isolate flex size-full flex-col overflow-hidden text-center"
       data-animate={animate}
       data-static={!ready || undefined}
     >
@@ -149,7 +149,7 @@ export function Kuimen({
           style={{ transform: `translateX(${100 - value}%)` }}
         />
       </div>
-      <div className="pt-[clamp(112px,min(15svh,10vw),164px)] [text-shadow:0_1px_12px_#ffefd8] portrait:pt-[clamp(84px,14svh,154px)] low:pt-14">
+      <div className="pt-[clamp(112px,min(15svh,10vw),164px)] [text-shadow:0_1px_12px_#ffefd8] dark:[text-shadow:0_1px_6px_#091814] portrait:pt-[clamp(84px,14svh,154px)] low:pt-14">
         <div className="eyebrow bookend portrait:gap-[13px] portrait:text-[clamp(13px,2vw,18px)] low:text-[13px]">
           重庆 · 奉节
         </div>
