@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <>
       <SiteLink
-        className="fixed top-2.5 left-2.5 z-20 -translate-y-[160%] bg-paper p-3 focus:translate-y-0"
+        className="fixed top-2.5 left-2.5 z-20 -translate-y-[160%] bg-surface p-3 focus:translate-y-0"
         href="#shop"
       >
         跳至选购

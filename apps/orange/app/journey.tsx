@@ -73,7 +73,7 @@ function Header({ page }: { page: number }) {
       >
         <Tooltip type="label">
           <TooltipTrigger
-            className="group/audio flex size-11 items-center justify-center gap-0.5 rounded-full border border-[#60452740] bg-paper hover:bg-[#fff9e6] hover:text-citrus nav:gap-[3px] no-script:hidden"
+            className="group/audio flex size-11 items-center justify-center gap-0.5 rounded-full border border-[#60452740] bg-surface dark:border-rule hover:bg-[#fff9e6] hover:text-citrus nav:gap-[3px] no-script:hidden"
             aria-label={sound ? '关闭江声' : '开启江声'}
             aria-pressed={sound}
             onClick={toggle}
@@ -285,7 +285,7 @@ export default function Journey() {
               onClick={ready ? () => read(0) : undefined}
             >
               {poems[0].lines[0].text}
-              <small className="mt-[1.45svh] flex items-center justify-center gap-[0.25em] font-song text-[0.66em] font-semibold tracking-[0.14em] text-[#594535] group-hover/verse:text-rust portrait:mt-[1.15svh] portrait:text-[clamp(12px,3.15vw,16px)] low:text-[11px]">
+              <small className="mt-[1.45svh] flex items-center justify-center gap-[0.25em] font-song text-[0.66em] font-semibold tracking-[0.14em] text-[#594535] dark:text-caption group-hover/verse:text-rust portrait:mt-[1.15svh] portrait:text-[clamp(12px,3.15vw,16px)] low:text-[11px]">
                 唐 · 李白《早发白帝城》
                 {ready && <ArrowUpRight size={15} />}
               </small>
@@ -294,7 +294,7 @@ export default function Journey() {
               <SiteLink
                 href="/shop"
                 data-umami-event="shop_intro"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rust/35 bg-[#fff5e3e6] px-5 font-sans text-sm font-semibold tracking-wide text-rust shadow-sm hover:border-rust hover:bg-paper max-[361px]:text-[13px] nav:text-base low:min-h-9 low:text-xs"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rust/35 bg-[#fff5e3e6] dark:bg-surface/90 px-5 font-sans text-sm font-semibold tracking-wide text-rust shadow-sm hover:border-rust hover:bg-surface max-[361px]:text-[13px] nav:text-base low:min-h-9 low:text-xs"
               >
                 {startingPrice !== null
                   ? `含箱 10 斤 ${startingPrice} 元起 · 全国包邮`
@@ -302,7 +302,7 @@ export default function Journey() {
                 <ArrowRight size={17} />
               </SiteLink>
               <SiteLink
-                className="inline-flex min-h-11 items-center justify-center gap-2 font-song text-sm font-semibold tracking-wider text-forest [text-shadow:0_0_5px_#fff2de,0_0_10px_#fff2de] hover:text-rust portrait:basis-full nav:text-base low:min-h-9 low:text-xs"
+                className="inline-flex min-h-11 items-center justify-center gap-2 font-song text-sm font-semibold tracking-wider text-leaf dark:[text-shadow:0_1px_6px_#071713] [text-shadow:0_0_5px_#fff2de,0_0_10px_#fff2de] hover:text-rust portrait:basis-full nav:text-base low:min-h-9 low:text-xs"
                 href="#film"
                 data-umami-event="film_intro"
               >
@@ -318,7 +318,7 @@ export default function Journey() {
             data-passage=""
             aria-haspopup="dialog"
             aria-label={`${poems[0].lines[1].text}读李白《早发白帝城》`}
-            className="invisible absolute top-[33%] left-1/2 w-fit -translate-1/2 font-brush text-[min(4.2vw,7svh)] font-normal leading-[1.55] tracking-[0.1em] whitespace-nowrap opacity-0 [text-shadow:0_0_16px_#fff9ef] hover:text-rust portrait:top-[24%] portrait:text-[min(8vw,4.4svh)] motion-reduce:hidden no-script:hidden"
+            className="invisible absolute top-[33%] left-1/2 w-fit -translate-1/2 font-brush text-[min(4.2vw,7svh)] font-normal leading-[1.55] tracking-[0.1em] whitespace-nowrap opacity-0 [text-shadow:0_0_16px_#fff9ef] dark:[text-shadow:0_1px_8px_#071713] hover:text-rust portrait:top-[24%] portrait:text-[min(8vw,4.4svh)] motion-reduce:hidden no-script:hidden"
             onClick={() => read(0)}
           >
             <InkCouplet text={poems[0].lines[1].text} start={0.29} />
@@ -331,7 +331,7 @@ export default function Journey() {
           </button>
           <div
             data-panel=""
-            className="journey-panel [text-shadow:0_0_12px_#fff9ef,0_0_30px_#fff9ef]"
+            className="journey-panel [text-shadow:0_0_12px_#fff9ef,0_0_30px_#fff9ef] dark:[text-shadow:0_1px_8px_#071713]"
           >
             <div className="chapter-label">夔州 · 江畔橙园</div>
             <h2>
@@ -369,7 +369,7 @@ export default function Journey() {
             <div className="mt-[3.5svh] flex gap-2.5 wide:gap-4 portrait:mt-[2svh] portrait:justify-center low:mt-[1svh] short-phone:mt-[1.4svh]">
               <button
                 type="button"
-                className="chapter-action border border-current hover:bg-[#fff5e6] hover:text-rust portrait:bg-[#fff7e3cc] no-script:hidden"
+                className="chapter-action border border-current hover:bg-[#fff5e6] hover:text-rust portrait:bg-[#fff7e3cc] dark:portrait:bg-surface/80 dark:hover:bg-panel no-script:hidden"
                 aria-pressed={sliced}
                 onClick={() => setCut(!sliced)}
               >

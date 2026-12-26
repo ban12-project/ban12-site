@@ -110,7 +110,7 @@ export function CopyText({
             <X size={16} />
           </button>
           <textarea
-            className="block w-full resize-y rounded border border-[#81735c] bg-[#fffaf0] p-2 font-sans text-base leading-[1.6] text-ink"
+            className="block w-full resize-y rounded border border-[#81735c] bg-panel p-2 font-sans text-base leading-[1.6] text-ink"
             readOnly
             aria-label={label}
             value={value}
@@ -191,9 +191,9 @@ export function ShareCards({
                 onValueChange={(value) => {
                   if (value !== null) setActive(Number(value));
                 }}
-                className="relative isolate mr-[26px] mb-3 inline-flex max-w-[calc(100%-26px)] items-center rounded-full bg-forest/5 p-0.5 xs:mr-0"
+                className="relative isolate mr-[26px] mb-3 inline-flex max-w-[calc(100%-26px)] items-center rounded-full bg-leaf/5 p-0.5 xs:mr-0"
               >
-                <SegmentedControlIndicator className="absolute -z-1 top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-full bg-[#fffaf0] shadow-sm ring-1 ring-rule/60 not-data-[visible]:hidden motion-safe:transition-[left,width] motion-safe:duration-200 motion-safe:ease-out" />
+                <SegmentedControlIndicator className="absolute -z-1 top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-full bg-panel shadow-sm ring-1 ring-rule/60 not-data-[visible]:hidden motion-safe:transition-[left,width] motion-safe:duration-200 motion-safe:ease-out" />
                 {cards.map((c, i) => (
                   <SegmentedControlItem
                     key={c.file}

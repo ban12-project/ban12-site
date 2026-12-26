@@ -45,7 +45,7 @@ export function Estimate() {
   return (
     <section
       id="estimate"
-      className="scroll-mt-6 rounded-md border border-rule bg-[#fff8ec] p-[clamp(20px,3.4vw,50px)] max-[361px]:p-[15px]"
+      className="scroll-mt-6 rounded-md border border-rule bg-[#fff8ec] dark:bg-panel p-[clamp(20px,3.4vw,50px)] max-[361px]:p-[15px]"
     >
       <h2>分一箱，每人多少钱？</h2>
       {!ready && (
@@ -122,7 +122,7 @@ export function Estimate() {
             placeholder="去掉包装后"
           />
           {net.invalid && (
-            <FieldError match className="action-caption text-cinnabar">
+            <FieldError match className="action-caption text-error">
               请输入 0.5 至 19.99 斤，最多两位小数。
             </FieldError>
           )}
@@ -153,7 +153,7 @@ export function Estimate() {
             placeholder="元 / 箱"
           />
           {total.invalid && (
-            <FieldError match className="action-caption text-cinnabar">
+            <FieldError match className="action-caption text-error">
               请输入 0.01 至 99999 元，最多两位小数。
             </FieldError>
           )}
@@ -161,7 +161,7 @@ export function Estimate() {
       </div>
       <div
         aria-live="polite"
-        className="net-result my-4 flex flex-wrap gap-x-4 gap-y-2 font-sans leading-[1.6] text-forest"
+        className="net-result my-4 flex flex-wrap gap-x-4 gap-y-2 font-sans leading-[1.6] text-leaf"
       >
         {net.valid && (
           <>

@@ -11,7 +11,15 @@
   --font-brush: var(--chengye-brush), var(--font-kai);
   --font-figures: Georgia, serif;
   --color-paper: #faf2e4;
+  --color-surface: var(--color-paper);
+  --color-panel: #fffaf0;
+  --color-field: #fffaf1;
+  --color-option: #fff7e9;
+  --color-selected: #ffead1;
   --color-ink: #22261f;
+  --color-leaf: var(--color-forest);
+  --color-eyebrow: #91441d;
+  --color-error: var(--color-cinnabar);
   --color-forest: #1c392e;
   --color-citrus: #c74a0f;
   --color-rust: #9e3c13;
@@ -45,6 +53,13 @@
     50% {
       transform: translateY(5px);
     }
+  }
+}
+
+/* Orange follows the device preference without a client-side theme switch. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    @slot;
   }
 }
 
@@ -82,11 +97,29 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+    @variant dark {
+      /* Paper and forest stay fixed for artwork and inverse controls. */
+      --color-surface: #131c19;
+      --color-panel: #202e28;
+      --color-field: #111a17;
+      --color-option: #25342e;
+      --color-selected: #483021;
+      --color-ink: #fff3de;
+      --color-leaf: #c3ebcf;
+      --color-eyebrow: #ffcc91;
+      --color-rust: #ffb677;
+      --color-error: #ffa696;
+      --color-caption: #d6cbb9;
+      --color-rule: #617065;
+    }
+  }
   :is(a, button, summary) {
     @apply cursor-pointer touch-manipulation;
   }
   :focus-visible {
-    @apply outline-3 outline-offset-5 outline-[#cc5a27];
+    @apply outline-3 outline-offset-5 outline-[#cc5a27] dark:outline-rust;
   }
   :is(h1, h2, h3) {
     @apply font-song font-semibold;
@@ -98,7 +131,7 @@
     display: none;
   }
   dialog {
-    @apply m-auto max-h-[94svh] overflow-y-auto rounded-[10px] bg-paper text-ink backdrop:bg-[#12201891] backdrop:backdrop-blur-[6px];
+    @apply m-auto max-h-[94svh] overflow-y-auto rounded-[10px] bg-surface text-ink backdrop:bg-[#12201891] backdrop:backdrop-blur-[6px];
   }
   ::selection {
     @apply bg-[#f9be78] text-[#222];
@@ -113,7 +146,7 @@
   @apply flex h-11 items-center gap-1.5 rounded-full bg-citrus px-[13px] whitespace-nowrap max-[361px]:px-2.5 font-song text-[13px] font-semibold tracking-[0.12em] text-[#fffaf2] hover:bg-[#b73d0b] motion-safe:transition-transform motion-safe:duration-160 motion-safe:ease-out lift:-translate-y-0.5 nav:h-[46px] nav:gap-2.5 nav:px-[15px] nav:text-[15px] wide:px-6;
 }
 @utility eyebrow {
-  @apply flex items-center gap-4 font-song text-[clamp(14px,1.12vw,22px)] font-semibold tracking-[0.29em] text-[#91441d] before:h-px before:w-11 before:bg-current;
+  @apply flex items-center gap-4 font-song text-[clamp(14px,1.12vw,22px)] font-semibold tracking-[0.29em] text-eyebrow before:h-px before:w-11 before:bg-current;
 }
 @utility bookend {
   @apply justify-center after:h-px after:w-11 after:bg-current;
@@ -143,10 +176,10 @@
   @apply inline-flex min-h-11 items-center gap-[7px] font-sans text-sm font-semibold leading-normal hover:text-rust max-[361px]:text-xs xs:text-[15px];
 }
 @utility dialog-close {
-  @apply absolute top-2.5 right-2.5 grid size-11 place-items-center rounded-full hover:bg-forest/5 motion-safe:transition-colors;
+  @apply absolute top-2.5 right-2.5 grid size-11 place-items-center rounded-full hover:bg-leaf/5 motion-safe:transition-colors;
 }
 @utility tab-choice {
-  @apply min-h-11 rounded-full border border-transparent whitespace-nowrap aria-pressed:border-current aria-pressed:bg-[#ffecd4] aria-pressed:text-[#b73c0f];
+  @apply min-h-11 rounded-full border border-transparent whitespace-nowrap aria-pressed:border-current aria-pressed:bg-[#ffecd4] aria-pressed:text-[#b73c0f] dark:aria-pressed:bg-selected dark:aria-pressed:text-rust;
 }
 @utility page-link {
   @apply font-semibold text-rust underline-offset-4 hover:underline;
@@ -155,7 +188,7 @@
   @apply block mt-1.5 font-sans text-[13px] leading-[1.7] text-caption nav:text-sm;
 }
 @utility field-control {
-  @apply mt-1.5 block min-h-12 w-full rounded-[5px] border border-[#82735b] bg-[#fffaf1] p-2.5 font-sans text-base text-ink focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest aria-invalid:border-cinnabar aria-invalid:outline-cinnabar;
+  @apply mt-1.5 block min-h-12 w-full rounded-[5px] border border-[#82735b] bg-field dark:border-[#998f7a] placeholder:text-caption p-2.5 font-sans text-base text-ink focus-visible:border-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf aria-invalid:border-error aria-invalid:outline-error;
 }
 @utility article-cover {
   @apply bg-[#f5e5c9] px-[6vw] pt-28 pb-[46vw] nav:px-[10vw] nav:pt-[clamp(144px,12.5vw,208px)] nav:pb-[clamp(60px,7vw,120px)];
@@ -180,6 +213,13 @@
 }
 @utility references {
   @apply mt-10 font-sans text-sm leading-[1.7] [&_a]:whitespace-nowrap;
+}
+
+/* Tint only the brush lettering, including its animated SVG mask. */
+@media (prefers-color-scheme: dark) {
+  .ink-title :is(img, svg) {
+    filter: brightness(0) invert(1) sepia(0.22);
+  }
 }
 
 /* Reserve a brief window for hydration. A slow or broken script still leaves
@@ -315,14 +355,14 @@
   }
 }
 @utility place-tag {
-  @apply absolute top-1/2 flex h-max w-11 -translate-y-1/2 items-center gap-[9px] bg-[#fff4dced] pt-[1em] pb-[0.8em] text-[clamp(15px,1.2vw,21px)] font-bold tracking-[0.3em] whitespace-nowrap text-forest outline outline-offset-3 outline-[#fff4dcdb] [writing-mode:vertical-rl] hover:shadow-[0_3px_18px_#53291170] focus-visible:outline-3 focus-visible:outline-citrus aria-pressed:bg-rust aria-pressed:text-[#fff4dc];
+  @apply absolute top-1/2 flex h-max w-11 -translate-y-1/2 items-center gap-[9px] bg-[#fff4dced] pt-[1em] pb-[0.8em] text-[clamp(15px,1.2vw,21px)] font-bold tracking-[0.3em] whitespace-nowrap text-forest outline outline-offset-3 outline-[#fff4dcdb] [writing-mode:vertical-rl] hover:shadow-[0_3px_18px_#53291170] focus-visible:outline-3 focus-visible:outline-citrus aria-pressed:bg-rust aria-pressed:text-[#fff4dc] dark:bg-surface/95 dark:text-ink dark:aria-pressed:text-surface;
   @apply max-[661px]:portrait:top-auto max-[661px]:portrait:bottom-0 max-[661px]:portrait:translate-y-0;
   @media (max-width: 661px), (max-height: 600px) {
     @apply gap-1 py-[0.7em] text-sm tracking-[0.2em];
   }
 }
 @utility preview-card {
-  @apply max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) overflow-y-auto overscroll-contain rounded-xl border border-rule/70 bg-[#fffaf0] p-4 font-sans text-ink shadow-[0_8px_32px_#36200c24,0_2px_6px_#36200c0d];
+  @apply max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) overflow-y-auto overscroll-contain rounded-xl border border-rule/70 bg-panel p-4 font-sans text-ink shadow-[0_8px_32px_#36200c24,0_2px_6px_#36200c0d];
   @apply motion-safe:transition-[opacity,scale] motion-safe:duration-150 motion-safe:ease-out data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:scale-95 motion-safe:data-[ending-style]:scale-95;
 }
 
@@ -330,31 +370,44 @@
   @apply absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-paper/60 bg-[#182e2594] text-white hover:bg-[#182e25db] motion-safe:transition-[scale,background-color] motion-safe:active:scale-95;
 }
 @utility pack-choice {
-  @apply relative grid cursor-pointer gap-0.5 rounded-[5px] border border-[#928267] bg-[#fff7e9] px-3 py-2.5 hover:border-rust motion-safe:transition-[background-color,border-color,box-shadow,color,scale] motion-safe:duration-150 motion-safe:active:scale-[0.985] max-[361px]:px-[9px] nav:gap-1 nav:px-[18px] nav:py-[13px];
-  @apply peer-disabled:pointer-events-none peer-checked:border-citrus peer-checked:bg-[#ffead1] peer-checked:text-rust peer-checked:shadow-[inset_0_0_0_0.5px_var(--color-citrus)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-forest;
+  @apply relative grid cursor-pointer gap-0.5 rounded-[5px] border border-[#928267] bg-option px-3 py-2.5 hover:border-rust motion-safe:transition-[background-color,border-color,box-shadow,color,scale] motion-safe:duration-150 motion-safe:active:scale-[0.985] max-[361px]:px-[9px] nav:gap-1 nav:px-[18px] nav:py-[13px];
+  @apply peer-disabled:pointer-events-none peer-checked:border-citrus peer-checked:bg-selected dark:peer-checked:border-rust peer-checked:text-rust peer-checked:shadow-[inset_0_0_0_0.5px_var(--color-citrus)] dark:peer-checked:shadow-[inset_0_0_0_0.5px_currentColor] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-leaf;
   & span {
     @apply text-[13px] leading-[1.7] max-[361px]:text-xs xs:text-sm;
   }
 }
 @utility weight-art {
+  --wash: linear-gradient(110deg, #fbf0dc, #f5deb7);
+  @variant dark {
+    --wash: linear-gradient(110deg, #101d19, #344b39);
+  }
   background:
     url(/branch-compact.webp) right bottom / 66vw auto no-repeat,
-    linear-gradient(110deg, #fbf0dc, #f5deb7);
+    var(--wash);
   @variant nav {
     background:
       url(/branch.webp) right calc(50% + 40px) / min(49vw, 765px) auto no-repeat,
-      linear-gradient(110deg, #fbf0dc, #f5deb7);
+      var(--wash);
   }
 }
 @utility season-art {
+  --sky: #faf0e0;
+  --horizon:
+    linear-gradient(#fff2ddd9, transparent 42%),
+    linear-gradient(90deg, #fcf2e3 8%, #faf0e0e3 34%, #fff0d500 75%);
+  @variant dark {
+    --sky: #14201c;
+    --horizon:
+      linear-gradient(#0a1716ed, transparent 45%),
+      linear-gradient(90deg, #101b17 8%, #13211de6 43%, #10211c26 85%);
+  }
   background:
-    linear-gradient(#faf0e0 calc(100% - 55vw), transparent calc(100% - 25vw)),
+    linear-gradient(var(--sky) calc(100% - 55vw), transparent calc(100% - 25vw)),
     url(/grove.webp) center bottom / 100% auto no-repeat,
-    #faf0e0;
+    var(--sky);
   @variant nav {
     background:
-      linear-gradient(#fff2ddd9, transparent 42%),
-      linear-gradient(90deg, #fcf2e3 8%, #faf0e0e3 34%, #fff0d500 75%),
+      var(--horizon),
       url(/grove.webp) center 60% / cover;
   }
 }
@@ -382,10 +435,36 @@
     @apply pointer-events-none absolute inset-x-0 bottom-0 content-[""];
   }
   &::before {
-    @apply -z-2 h-[14%] bg-[linear-gradient(0deg,#071e1dbd,transparent)];
+    @apply -z-2 h-[14%] bg-[linear-gradient(0deg,#071e1dbd,transparent)] dark:bg-[linear-gradient(0deg,#071e1deb,#071e1da6_45%,transparent)];
   }
   &::after {
     @apply top-0 -z-1 bg-[radial-gradient(ellipse_48%_44%_at_22%_39%,#fff5e3f7_5%,#fff6e3bb_46%,transparent)] opacity-[calc(var(--gate)-var(--fruit))] portrait:bg-[linear-gradient(#faebd8_33%,transparent_51%)] portrait:opacity-(--gate);
+    /* Keep the river and fruit visible below the text as the camera moves. */
+    @variant dark {
+      --shade-end: 55%;
+      @variant short-phone {
+        --shade-end: 64%;
+      }
+      opacity: 1;
+      background:
+        linear-gradient(0deg, #071e1d8c, transparent 20%),
+        linear-gradient(
+          #0a1917e0,
+          #0b1c19c7 calc(var(--shade-end) - 10% * var(--gate)),
+          #0b1c1914 calc(76% - 14% * var(--gate))
+        );
+      @variant landscape {
+        background:
+          linear-gradient(0deg, #071e1d8c, transparent 20%),
+          linear-gradient(#0a191780, transparent 25%),
+          radial-gradient(
+            ellipse 68% 80% at calc(50% - 28% * var(--gate)) 23%,
+            #0b1917db 10%,
+            #0c1b18c7 58%,
+            #0b1c1914 88%
+          );
+      }
+    }
   }
 }
 @utility ink-scene {
@@ -395,10 +474,10 @@
     @apply absolute inset-0 z-1 opacity-[var(--focus,0)] content-[""];
   }
   &::before {
-    @apply bg-[linear-gradient(90deg,#fff1da,#fff2dcf5_27%,#fff3de66_68%,#f6edd128)] portrait:bg-[linear-gradient(#faebd8_24%,#fff3ded9_46%,#fff2da3d_94%)];
+    @apply dark:bg-none bg-[linear-gradient(90deg,#fff1da,#fff2dcf5_27%,#fff3de66_68%,#f6edd128)] portrait:bg-[linear-gradient(#faebd8_24%,#fff3ded9_46%,#fff2da3d_94%)];
   }
   &::after {
-    @apply bg-[radial-gradient(circle_at_var(--fruit-x)_var(--fruit-y),#ffd48282,transparent_48%)];
+    @apply dark:bg-none bg-[radial-gradient(circle_at_var(--fruit-x)_var(--fruit-y),#ffd48282,transparent_48%)];
   }
 }
 @utility fallback-paint {
@@ -467,13 +546,25 @@
   }
 }
 @utility orchard-panel {
+  --bank: #faead2;
+  @variant dark {
+    --bank: #202e28;
+  }
   @apply mt-9 px-[6%] pt-6 pb-[36vw] md:py-9 md:pl-[5%] md:pr-[38%];
   background:
-    linear-gradient(#faead2 calc(100% - 49vw), transparent calc(100% - 24vw)),
+    linear-gradient(
+      var(--bank) calc(100% - 49vw),
+      transparent calc(100% - 24vw)
+    ),
     url(/grove.webp) bottom / 100% auto no-repeat;
   @variant md {
     background:
-      linear-gradient(90deg, #faead2 8%, #faead2eb 52%, transparent 84%),
+      linear-gradient(
+        90deg,
+        var(--bank) 8%,
+        color-mix(in srgb, var(--bank) 92%, transparent) 52%,
+        transparent 84%
+      ),
       url(/grove.webp) center / cover;
   }
 }
@@ -538,7 +629,7 @@
   }
 }
 @utility poem-copy {
-  @apply min-w-0 text-[clamp(16px,5.1vw,23px)] text-forest spread:col-start-2 spread:row-start-3 spread:text-[clamp(18px,1.6vw,26px)] low:text-[17px];
+  @apply min-w-0 text-[clamp(16px,5.1vw,23px)] text-leaf spread:col-start-2 spread:row-start-3 spread:text-[clamp(18px,1.6vw,26px)] low:text-[17px];
 }
 @utility river-verses {
   @apply mt-5 grid items-center spread:col-start-2 spread:row-start-1 spread:row-span-4 spread:mt-0 short-phone:mt-1 no-script:gap-8;
@@ -635,7 +726,7 @@
     @apply opacity-100 motion-safe:[clip-path:inset(0_var(--unread,0%)_0_0)];
   }
   @variant no-script {
-    @apply pointer-events-none aria-pressed:text-forest after:hidden;
+    @apply pointer-events-none aria-pressed:text-leaf after:hidden;
   }
 }
 
@@ -659,9 +750,15 @@
 .citrus-film {
   height: 100dvh;
   .film-light {
+    --footer-shade: #110e08d6 0%, #110e0873 12%, transparent 29%;
+    --caption-shade: #1c150973 27%;
+    @media (prefers-color-scheme: dark) {
+      --footer-shade: #110e08ed 0%, #110e08a6 12%, transparent 29%;
+      --caption-shade: #1c1509a6 30%;
+    }
     background:
-      linear-gradient(0deg, #110e08d6 0%, #110e0873 12%, transparent 29%),
-      linear-gradient(90deg, #15150cd4, #1c150973 27%, transparent 57%);
+      linear-gradient(0deg, var(--footer-shade)),
+      linear-gradient(90deg, #15150cd4, var(--caption-shade), transparent 57%);
   }
   .film-caption {
     top: 47%;
@@ -694,10 +791,13 @@
       max-height: 184vw;
     }
     .film-light {
+      --title-shade: #130c0661 19%, transparent 35%;
+      @media (prefers-color-scheme: dark) {
+        --title-shade: #130c06a6 23%, transparent 39%;
+      }
       background: linear-gradient(
         #1b160bbd,
-        #130c0661 19%,
-        transparent 35%,
+        var(--title-shade),
         transparent 64%,
         #130d0675 77%,
         #110c06ee

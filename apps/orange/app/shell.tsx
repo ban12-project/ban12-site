@@ -41,7 +41,7 @@ export function PageHeader({
   if (!kuimen) return <header className="site-head">{children}</header>;
   return (
     <ViewTransition name="kuimen-header" default="none" share="auto">
-      <header className="site-head bg-[linear-gradient(#fff1d7f2,#fff3dfa8_52%,transparent)]">
+      <header className="site-head bg-[linear-gradient(#fff1d7f2,#fff3dfa8_52%,transparent)] dark:bg-[linear-gradient(#091814ee,#0918148f_52%,transparent)]">
         {children}
       </header>
     </ViewTransition>
@@ -108,7 +108,7 @@ export function HeaderMenu({
         {ready && (
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger
-              className="-mr-1.5 grid size-11 place-items-center rounded-full data-open:bg-paper nav:hidden no-script:hidden"
+              className="-mr-1.5 grid size-11 place-items-center rounded-full data-open:bg-surface nav:hidden no-script:hidden"
               aria-label="导航菜单"
             >
               {open ? <X /> : <Menu />}
@@ -125,7 +125,7 @@ export function HeaderMenu({
             >
               <nav
                 aria-label={label}
-                className="grid font-song font-semibold tracking-widest [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:rounded-lg [&_a]:px-4 [&_a]:-outline-offset-2 [&_a:hover]:bg-forest/5 [&_a[aria-current]]:bg-citrus/10 [&_a[aria-current]]:text-rust"
+                className="grid font-song font-semibold tracking-widest [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:rounded-lg [&_a]:px-4 [&_a]:-outline-offset-2 [&_a:hover]:bg-leaf/5 [&_a[aria-current]]:bg-citrus/10 [&_a[aria-current]]:text-rust"
               >
                 {links}
               </nav>

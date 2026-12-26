@@ -40,7 +40,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     >
       <body
         id="top"
-        className="bg-paper font-sans leading-[normal] text-ink antialiased has-[:modal]:overflow-hidden"
+        className="bg-surface font-sans leading-[normal] text-ink antialiased has-[:modal]:overflow-hidden"
       >
         <Campaign>{children}</Campaign>
         {process.env.NEXT_PUBLIC_UMAMI_SRC &&

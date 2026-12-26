@@ -63,7 +63,7 @@ export default function Season() {
                 <b className="col-start-1">成熟期</b>
                 <i className="col-start-2 col-end-10 mx-[5px] h-[18px] rounded-full bg-[#ce531b] forced-colors:border-2 forced-colors:border-[CanvasText]" />
                 <b className="col-start-1">供应期</b>
-                <i className="col-start-3 col-end-11 mx-[5px] h-[18px] rounded-full bg-[#336447] forced-colors:border-2 forced-colors:border-[CanvasText]" />
+                <i className="col-start-3 col-end-11 mx-[5px] h-[18px] rounded-full bg-[#336447] dark:bg-[#83bd8f] forced-colors:border-2 forced-colors:border-[CanvasText]" />
               </div>
               <figcaption className="action-caption">
                 产区参考月历，跨年排列。实际采摘日期受品种、海拔和天气影响，不代表店铺有货。
