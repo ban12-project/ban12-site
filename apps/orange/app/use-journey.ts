@@ -6,7 +6,7 @@ export const chapters = [
   ['intro', '夔门初见'],
   ['poetry', '诗里橙园'],
   ['taste', '枝头风味'],
-  ['shop', '选购脐橙'],
+  ['film', '果肉到装箱'],
 ];
 
 export function useJourney() {

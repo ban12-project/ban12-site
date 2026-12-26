@@ -1,4 +1,5 @@
 import { SiteLink } from './campaign';
+import { FruitFilm } from './film';
 import Journey from './journey';
 import { pageMetadata, Schema } from './metadata';
 import Product from './product';
@@ -30,6 +31,7 @@ export default function Page() {
         />
         <Schema path="/" />
         <Journey />
+        <FruitFilm />
         <Product />
         <Questions home />
       </main>

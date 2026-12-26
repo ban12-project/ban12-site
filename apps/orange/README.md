@@ -4,7 +4,8 @@
 
 | 路径 | 用途 |
 | --- | --- |
-| `/` | 夔门、诗词、橙园、切果和选购 |
+| `/` | 夔门、诗词、橙园、切果、滚动看装箱和选购 |
+| `/#film`、`/shop#film` | 滚动查看「从果肉到装箱」，可直接跳到四个镜头，点「选一箱」回到当前页的选购区 |
 | `/fengjie` | 白帝城与夔门，从十元纸币上的夔门读到四首唐诗、鱼复和夔州 |
 | `/shop` | 独立选购，无需加载水墨长卷。支持四款商品预选，见下表 |
 | `/guide` | 挑选与验收指南，`/guide#estimate` 可按人数分摊价格，输入净果重后估算个数、天数和净果单价 |
@@ -20,6 +21,12 @@
 | 福本 | 20 斤 | 100 元 | `/shop?pack=fuben-large` |
 
 [大陆渠道发布手册](./docs/campaign/发布手册.md)收录与在售商品配套的文案。闲鱼三张原图在 `docs/campaign/goofish/`，网站分享图卡在 `public/cards/`。原预热视频使用旧的净果重算例，留档备查，不用于本批报价。
+
+## 从果肉到装箱
+
+首页诗句下方和商品相册左上角均可进入。向下滚动看果粒、切面、整果和装箱，向上滚动回看。也可以点底部的镜头名称跳转。网页用 vgpu 和 WebGPU 按滚动位置实时绘制，停稳后不再绘制。不支持 WebGPU 或开启省流量时显示四张分镜图。开启「减少动态效果」后只需点选镜头，不固定滚动区域。
+
+[渲染和素材清单](./docs/film.md)记录了图片来源、许可、运动模型、网页材质制作和 16 秒独立高清版的导出方法。网页只读取 `public/film/` 下的本地材质和静态图，不加载视频。日常构建无需 FFmpeg 或显卡。果品和概念包装仅作示意。
 
 ## 开发与部署
 
@@ -104,6 +111,7 @@ Vercel 项目 `orange` 连接 `ban12-project/ban12-site`，根目录为 `apps/or
 | 事件 | 用途 |
 | --- | --- |
 | shop_intro、shop_header、shop_taste、how_to_buy | 区分首屏报价、页头、切果章节和购买说明入口 |
+| film_intro、film_gallery、film_chapter、shop_film | 从首页或相册进入、点击镜头名称、前往选购区 |
 | season_compare、shop_return | 从产季正文看箱价、从购买说明回到规格区 |
 | orchard_photos | 从商品相册查看产区实拍出处 |
 | estimate_shop、guide_shop、season_shop、fengjie_shop | 从内容页到选购页 |
@@ -118,7 +126,7 @@ Vercel 项目 `orange` 连接 `ban12-project/ban12-site`，根目录为 `apps/or
 - [网页字体及授权](./app/fonts/README.md)记录了题诗、引句和标题的字体来源。调整文案时注意检查子集是否覆盖新增汉字。
 
 - [奉节县人民政府](https://www.cqfj.gov.cn/zjfj/jjfz/202410/t20241011_13698027.html)列出产区成熟时间。[重庆市地方志办公室](https://dfz.cq.gov.cn/zqlswh/ntcp/202311/t20231102_12510864.html)记录品种与单果 180–250 克的参考范围。
-- [橙枝素材生成记录](./docs/branch-prompt.md)。图卡排版沿用站内书法标题与水墨画，短片由长卷镜头和 WGSL 渲染，配合原创合成音色。
+- [橙枝素材生成记录](./docs/branch-prompt.md)。图卡排版沿用站内书法标题与水墨画，旧预热视频由长卷镜头和 WGSL 渲染，配合原创合成音色。
 
 - [奉节县人民政府的诗词文化介绍](https://www.cqfj.gov.cn/zjfj/fjwl/btwh/202410/t20241016_13711895.html)与[重庆历史名人馆的《夔州歌十绝句》](https://cqlsmrw.szkjchina.com/home/mjmz/info/id/1406/catId/16.html)用于核对诗人与地名。
 - [重庆市农业农村委员会的产季说明](https://nyncw.cq.gov.cn/zwxx_161/qxlb/202605/t20260528_15712482.html)描述产区整体供应期。单个商家的供货时间取决于当季批次。

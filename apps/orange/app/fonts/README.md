@@ -1,12 +1,12 @@
 # 橙野网页字体
 
-首页「奉节脐橙」沿用原题图。题诗、文章和商品信息由浏览器排版。三个 WOFF2 均为简体中文页面的用字子集，合计 104,804 字节。构建和访问网站都无需请求字体供应商。
+首页「奉节脐橙」沿用原题图。题诗、文章和商品信息由浏览器排版。三个 WOFF2 均为简体中文页面的用字子集，合计 108,800 字节。构建和访问网站都无需请求字体供应商。
 
-| 文件及内部名称                | 字体原件                                                                                                                              | 站内位置                     | 授权                                        |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------- |
-| `brush.woff2` · Chengye Brush | [马善政 Regular 2.003](https://github.com/google/fonts/blob/main/ofl/mashanzheng/MaShanZheng-Regular.ttf)                             | 橙野、印章、画卷大字         | [OFL 1.1](../../public/fonts/brush-OFL.txt) |
-| `verse.woff2` · Chengye Verse | [霞鹜文楷 Medium 1.531](https://github.com/lxgw/LxgwWenKai/blob/main/fonts/TTF/LXGWWenKai-Medium.ttf)                                 | 引诗、四首唐诗、夔门图注     | [OFL 1.1](../../public/fonts/verse-OFL.txt) |
-| `title.woff2` · Chengye Title | [思源宋体 CN SemiBold 2.003](https://github.com/adobe-fonts/source-han-serif/blob/release/SubsetOTF/CN/SourceHanSerifCN-SemiBold.otf) | 导航、标题、导语、分享卡附栏 | [OFL 1.1](../../public/fonts/title-OFL.txt) |
+| 文件及内部名称                | 字体原件                                                                                                                              | 站内位置                               | 授权                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------- |
+| `brush.woff2` · Chengye Brush | [马善政 Regular 2.003](https://github.com/google/fonts/blob/main/ofl/mashanzheng/MaShanZheng-Regular.ttf)                             | 橙野、印章、画卷大字                   | [OFL 1.1](../../public/fonts/brush-OFL.txt) |
+| `verse.woff2` · Chengye Verse | [霞鹜文楷 Medium 1.531](https://github.com/lxgw/LxgwWenKai/blob/main/fonts/TTF/LXGWWenKai-Medium.ttf)                                 | 引诗、四首唐诗、夔门图注               | [OFL 1.1](../../public/fonts/verse-OFL.txt) |
+| `title.woff2` · Chengye Title | [思源宋体 CN SemiBold 2.003](https://github.com/adobe-fonts/source-han-serif/blob/release/SubsetOTF/CN/SourceHanSerifCN-SemiBold.otf) | 导航、标题、导语、短片字幕、分享卡附栏 | [OFL 1.1](../../public/fonts/title-OFL.txt) |
 
 `layout.tsx` 通过 `next/font/local` 提供三个字体变量，只预加载标题字体。`globals.css` 定义回退顺序。大字的「，」「。」刻意交给文楷，缩小标点与前一个字之间的空隙。商品规格、价格、下单按钮和较长的解释文字使用系统无衬线字体。标价使用齐线等宽数字。
 

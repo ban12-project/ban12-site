@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronsDown,
   Plus,
   ShoppingBag,
   X,
@@ -289,7 +290,7 @@ export default function Journey() {
                 {ready && <ArrowUpRight size={15} />}
               </small>
             </Verse>
-            <div className="mt-[2.6svh] low:mt-1">
+            <div className="mt-[2.6svh] flex flex-wrap items-center justify-center gap-x-4 gap-y-1 low:mt-1">
               <SiteLink
                 href="/shop"
                 data-umami-event="shop_intro"
@@ -299,6 +300,16 @@ export default function Journey() {
                   ? `含箱 10 斤 ${startingPrice} 元起 · 全国包邮`
                   : '查看纽荷尔和福本规格'}
                 <ArrowRight size={17} />
+              </SiteLink>
+              <SiteLink
+                className="inline-flex min-h-11 items-center justify-center gap-2 font-song text-sm font-semibold tracking-wider text-forest [text-shadow:0_0_5px_#fff2de,0_0_10px_#fff2de] hover:text-rust portrait:basis-full nav:text-base low:min-h-9 low:text-xs"
+                href="#film"
+                data-umami-event="film_intro"
+              >
+                <span className="grid size-7 place-items-center rounded-full bg-forest text-paper shadow-sm low:size-6">
+                  <ChevronsDown size={16} />
+                </span>
+                从果肉到装箱
               </SiteLink>
             </div>
           </div>
@@ -393,7 +404,7 @@ export default function Journey() {
               className="absolute left-1/2 grid -translate-x-1/2 justify-items-center gap-[5px] px-3.5 py-[5px] max-[361px]:px-1 font-song text-xs font-semibold tracking-[0.12em] [text-shadow:0_1px_6px_#000,0_0_18px_#18352f] nav:text-sm nav:tracking-[0.24em] low:gap-0 low:text-[11px]"
               href={`#${chapters[current + 1][0]}`}
             >
-              {['下滑入峡', '走近脐橙', '查看规格'][current]}
+              {['下滑入峡', '走近脐橙', '看果肉与装箱'][current]}
               <ChevronDown className="motion-safe:animate-dip" size={20} />
             </SiteLink>
             <div className="flex items-center gap-2.5 nav:gap-3.5 [&_svg]:w-[21px] [&_svg]:stroke-[1.45]">
