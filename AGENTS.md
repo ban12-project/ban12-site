@@ -5,7 +5,7 @@
 
 ## Codebase Structure
 
-This is a pnpm 10 + Turborepo monorepo for the Ban12 web properties.
+This is a pnpm 12 + Turborepo monorepo for the Ban12 web properties.
 
 ```text
 ban12-site/
@@ -38,8 +38,8 @@ Rust crates are managed by the root `Cargo.toml` workspace.
 ## Package Manager and Runtime
 
 - Use `pnpm`, not npm or yarn.
-- Node must satisfy `>=22`; pnpm must satisfy `>=10`.
-- The repo is pinned to `pnpm@10.28.0` in `package.json`.
+- Node must satisfy `>=22`; pnpm must satisfy `>=12 <13`.
+- The repo is pinned to `pnpm@12.30.1` in `package.json`.
 - Prefer workspace-aware commands from the repo root:
 
 ```bash
