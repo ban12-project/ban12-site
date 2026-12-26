@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" preserveAspectRatio="none">
+  <defs>
+    <filter id="brush" filterUnits="userSpaceOnUse" x="750" y="-100" width="250" height="1000" color-interpolation-filters="sRGB">
+      <feTurbulence baseFrequency=".018 .009" numOctaves="4" seed="4" result="stroke"/>
+      <feDisplacementMap in="SourceGraphic" in2="stroke" scale="124" xChannelSelector="R" yChannelSelector="B" result="wash"/>
+      <feTurbulence baseFrequency=".19 .12" numOctaves="3" seed="13" result="grain"/>
+      <feDisplacementMap in="wash" in2="grain" scale="25" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+    <linearGradient id="water">
+      <stop stop-color="black" offset="0"/>
+      <stop stop-color="black" offset=".32" stop-opacity=".88"/>
+      <stop stop-color="black" offset=".35" stop-opacity=".6"/>
+      <stop stop-color="black" offset=".7" stop-opacity=".31"/>
+      <stop stop-color="black" offset="1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0H835V800H0Z"/>
+  <g filter="url(#brush)">
+    <path d="M710 -120H874V920H710Z"/>
+    <path d="M873 -120H982V920H873Z" fill="url(#water)"/>
+  </g>
+</svg>

@@ -2,10 +2,11 @@ FROM node:24-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 ENV HUSKY=0
-RUN corepack enable
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml /app/
-COPY apps/video-worker /app/apps/video-worker
 WORKDIR /app
+COPY package.json ./
+RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
+COPY pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/video-worker ./apps/video-worker
 
 FROM base AS prod-deps
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile

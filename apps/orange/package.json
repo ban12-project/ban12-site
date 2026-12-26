@@ -1,0 +1,42 @@
+{
+  "name": "orange",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3018",
+    "build": "next build",
+    "test:camera": "node --experimental-strip-types --test tests/camera.test.ts",
+    "lint": "biome check --write app tests scripts next.config.ts playwright.config.ts postcss.config.mjs package.json tsconfig.json biome.json",
+    "type-check": "next typegen && tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check:build": "node --experimental-strip-types scripts/check-build.ts",
+    "check:export": "pnpm run check:build",
+    "campaign": "pnpm run check:build --campaign",
+    "start": "next start",
+    "test:nav": "ORANGE_NAV_TEST=1 next build && playwright test"
+  },
+  "dependencies": {
+    "@repo/ui": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "lucide-react": "catalog:",
+    "next": "catalog:",
+    "qrcode.react": "^4.2.0",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@next/playwright": "16.5.3",
+    "@playwright/test": "1.65.1",
+    "@repo/biome-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@tailwindcss/postcss": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "postcss": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  },
+  "type": "module"
+}
