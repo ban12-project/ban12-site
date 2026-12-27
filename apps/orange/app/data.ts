@@ -118,6 +118,8 @@ export const poems = [
 ];
 
 export const sources = {
+  origin: 'https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=3594',
+  varieties: 'https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=3595',
   ripening: 'https://www.cqfj.gov.cn/zjfj/jjfz/202410/t20241011_13698027.html',
   supply:
     'https://nyncw.cq.gov.cn/zwxx_161/qxlb/202605/t20260528_15712482.html',

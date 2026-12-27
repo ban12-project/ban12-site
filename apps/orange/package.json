@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --port 3018",
-    "build": "next build",
+    "build": "node --experimental-strip-types scripts/prepare-indexnow.ts && next build",
     "test:camera": "node --experimental-strip-types --test tests/camera.test.ts",
     "assets:film": "node --experimental-strip-types scripts/film/assets.ts",
     "render:film": "node --experimental-strip-types scripts/film/render.ts",
@@ -15,6 +15,7 @@
     "check:build": "node --experimental-strip-types scripts/check-build.ts",
     "check:export": "pnpm run check:build",
     "campaign": "pnpm run check:build --campaign",
+    "indexnow": "node --experimental-strip-types scripts/indexnow.ts",
     "start": "next start",
     "test:nav": "ORANGE_NAV_TEST=1 next build && playwright test"
   },
