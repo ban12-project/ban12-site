@@ -15,8 +15,8 @@
     "system": "System"
   },
   "title": "Shortcut Gallery",
-  "title-default": "iOS, macOS, and watchOS Automation, One Tap to Done!",
-  "description": "A shortcut provides a quick way to get things done with your apps, with just a tap or by asking Siri.",
+  "title-default": "Apple Shortcuts for iPhone, iPad and Mac",
+  "description": "Browse Apple shortcuts by task, search the gallery and open the iCloud link to add a shortcut. You can also share your own shortcuts with the community.",
   "see-all": "See All",
   "about": "About This Shortcut",
   "set-up-shortcut": "Set Up Shortcut",
@@ -37,5 +37,8 @@
   "post": {
     "title": "Post Shortcut",
     "description": "Share your shortcut with the world"
-  }
+  },
+  "shortcut-review": "Open “{name}” via iCloud. Before adding the shortcut, review its actions, the apps it needs and the data it shares.",
+  "album-overview": "Browse the shortcuts in “{name}”. Open a shortcut to read its description and follow its iCloud link.",
+  "album-examples": "Featured shortcuts include {items}."
 }

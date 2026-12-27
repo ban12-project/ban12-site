@@ -1,3 +1,4 @@
+import { pageAlternates } from '@repo/i18n/alternates';
 import { Link } from '@repo/i18n/client';
 import { Loader } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -6,7 +7,7 @@ import { Suspense } from 'react';
 import ShortcutAdd, { type ShortcutAddProps } from '#/components/shortcut-add';
 import { getShortcutByUuid, getShortcuts } from '#/lib/db/queries';
 import { getDictionary, i18n } from '#/lib/i18n';
-import { getShortcutDescription } from '#/lib/shortcut-content';
+import { getShortcutDetail } from '#/lib/shortcut-content';
 
 type Props = {
   params: Promise<ShortcutAddProps['params']>;
@@ -55,18 +56,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     throw new Error('NEXT_PUBLIC_HOST_URL is not defined');
   }
 
+  const messages = await getDictionary(lang);
+  const { name, summary } = getShortcutDetail(shortcut, lang, messages);
+
   return {
-    title: shortcut.name[lang],
-    description: getShortcutDescription(shortcut, lang),
+    title: name,
+    description: summary,
     metadataBase: new URL(process.env.NEXT_PUBLIC_HOST_URL),
-    alternates: {
-      canonical: `/get/${id}`,
-      languages: Object.fromEntries(
-        Object.keys(i18n.locales).map((lang) => [lang, `/${lang}/get/${id}`]),
-      ),
-    },
+    alternates: pageAlternates(i18n, lang, `/get/${id}`),
     openGraph: {
-      images: `https://ban12.com/api/og?title=${shortcut.name[lang]}`,
+      images: `https://ban12.com/api/og?title=${encodeURIComponent(name)}`,
     },
   };
 }

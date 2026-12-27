@@ -1,3 +1,4 @@
+import { pageAlternates } from '@repo/i18n/alternates';
 import type { MetadataRoute } from 'next';
 
 import { getAllPosts } from '#/lib/blog/api';
@@ -5,58 +6,43 @@ import { getRestaurants } from '#/lib/db/queries';
 import { i18n } from '#/lib/i18n';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const locales = Object.keys(i18n.locales);
+  const origin = new URL(process.env.NEXT_PUBLIC_HOST_URL!).origin;
 
-  const routesMap: MetadataRoute.Sitemap = ['', '/follow-up', '/blog'].map(
-    (route) => ({
-      url: `${process.env.NEXT_PUBLIC_HOST_URL}${route}`,
-      lastModified: new Date(),
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((locale) => [
-            locale,
-            `${process.env.NEXT_PUBLIC_HOST_URL}/${locale}${route}`,
-          ]),
-        ),
-      },
-    }),
-  );
-
-  const restaurantsPromise = getRestaurants().then((restaurants) =>
-    restaurants.map((item) => ({
-      url: `${process.env.NEXT_PUBLIC_HOST_URL}/follow-up/${item.ai_summarize?.restaurantName}`,
-      lastModified: item.updated_at,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((locale) => [
-            locale,
-            `${process.env.NEXT_PUBLIC_HOST_URL}/${locale}/follow-up/${item.ai_summarize?.restaurantName}`,
-          ]),
-        ),
-      },
-    })),
-  );
-
-  const postRoutes: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
-    url: `${process.env.NEXT_PUBLIC_HOST_URL}/blog/posts/${post.slug}`,
-    lastModified: new Date(post.date),
-    alternates: {
-      languages: Object.fromEntries(
-        locales.map((locale) => [
-          locale,
-          `${process.env.NEXT_PUBLIC_HOST_URL}/${locale}/blog/posts/${post.slug}`,
-        ]),
-      ),
-    },
-  }));
-
-  let fetchedRoutes: MetadataRoute.Sitemap = [];
-
-  try {
-    fetchedRoutes = await restaurantsPromise;
-  } catch (error) {
-    throw error as Error;
+  function entry(path: string, lastModified?: Date) {
+    const { canonical, languages } = pageAlternates(
+      i18n,
+      i18n.defaultLocale,
+      path,
+      origin,
+    );
+    return {
+      url: canonical,
+      lastModified,
+      alternates: { languages },
+    };
   }
 
-  return [...routesMap, ...postRoutes, ...fetchedRoutes];
+  const restaurants = await getRestaurants();
+
+  return [
+    entry('/'),
+    entry('/follow-up'),
+    entry('/blog'),
+    ...restaurants.flatMap(({ ai_summarize, updated_at }) =>
+      ai_summarize?.restaurantName
+        ? [
+            entry(
+              `/follow-up/${encodeURIComponent(ai_summarize.restaurantName)}`,
+              updated_at,
+            ),
+          ]
+        : [],
+    ),
+    ...getAllPosts().map((post) =>
+      entry(
+        `/blog/posts/${encodeURIComponent(post.slug)}`,
+        new Date(post.date),
+      ),
+    ),
+  ];
 }

@@ -1,3 +1,4 @@
+import { pageAlternates } from '@repo/i18n/alternates';
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
 import { Mapbox, PreloadResources } from '#/components/mapbox';
@@ -13,20 +14,22 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
-export const metadata: Metadata = {
-  title: 'Follow up',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_HOST_URL!),
-  alternates: {
-    canonical: '/follow-up',
-    languages: Object.fromEntries(
-      Object.keys(i18n.locales).map((lang) => [lang, `/${lang}/follow-up`]),
-    ),
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-  },
-};
+export async function generateMetadata({
+  params,
+}: PageProps<'/[lang]/follow-up'>): Promise<Metadata> {
+  const { lang } = await params;
+  const { followUp } = await getDictionary(lang as Locale);
+
+  return {
+    ...followUp.metadata,
+    openGraph: followUp.metadata,
+    alternates: pageAlternates(i18n, lang, '/follow-up'),
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: 'black-translucent',
+    },
+  };
+}
 
 export default async function FollowUpPage(
   props: PageProps<'/[lang]/follow-up'>,

@@ -1,78 +1,36 @@
+import { pageAlternates } from '@repo/i18n/alternates';
 import type { MetadataRoute } from 'next';
-
 import { getAlbums, getCollections, getShortcuts } from '#/lib/db/queries';
 import { i18n } from '#/lib/i18n';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const locales = Object.keys(i18n.locales);
+  const origin = new URL(process.env.NEXT_PUBLIC_HOST_URL!).origin;
+  const [shortcuts, collections, albums] = await Promise.all([
+    getShortcuts(),
+    getCollections(),
+    getAlbums(),
+  ]);
 
-  const routesMap: MetadataRoute.Sitemap = [''].map((route) => ({
-    url: `${process.env.NEXT_PUBLIC_HOST_URL}${route}`,
-    lastModified: new Date(),
-    alternates: {
-      languages: Object.fromEntries(
-        locales.map((locale) => [
-          locale,
-          `${process.env.NEXT_PUBLIC_HOST_URL}/${locale}${route}`,
-        ]),
-      ),
-    },
-  }));
-
-  const shortcutsPromise = getShortcuts().then((shortcuts) =>
-    shortcuts.map((shortcut) => ({
-      url: `${process.env.NEXT_PUBLIC_HOST_URL}/get/${shortcut.uuid}`,
-      lastModified: new Date(shortcut.updatedAt),
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((locale) => [
-            locale,
-            `${process.env.NEXT_PUBLIC_HOST_URL}/${locale}/get/${shortcut.uuid}`,
-          ]),
-        ),
-      },
-    })),
-  );
-
-  const collectionsPromise = getCollections().then((collections) =>
-    collections.map((collection) => ({
-      url: `${process.env.NEXT_PUBLIC_HOST_URL}/collection/${collection.id}`,
-      lastModified: new Date(collection.updatedAt),
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((locale) => [
-            locale,
-            `${process.env.NEXT_PUBLIC_HOST_URL}/${locale}/collection/${collection.id}`,
-          ]),
-        ),
-      },
-    })),
-  );
-
-  const albumsPromise = getAlbums().then((albums) =>
-    albums.map((album) => ({
-      url: `${process.env.NEXT_PUBLIC_HOST_URL}/album/${album.id}`,
-      lastModified: new Date(album.updatedAt),
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((locale) => [
-            locale,
-            `${process.env.NEXT_PUBLIC_HOST_URL}/${locale}/album/${album.id}`,
-          ]),
-        ),
-      },
-    })),
-  );
-
-  let fetchedRoutes: MetadataRoute.Sitemap = [];
-
-  try {
-    fetchedRoutes = (
-      await Promise.all([shortcutsPromise, collectionsPromise, albumsPromise])
-    ).flat();
-  } catch (error) {
-    throw error as Error;
+  function entry(path: string, updatedAt?: string) {
+    const { canonical, languages } = pageAlternates(
+      i18n,
+      i18n.defaultLocale,
+      path,
+      origin,
+    );
+    return {
+      url: canonical,
+      ...(updatedAt && { lastModified: new Date(updatedAt) }),
+      alternates: { languages },
+    };
   }
 
-  return [...routesMap, ...fetchedRoutes];
+  return [
+    entry(''),
+    ...shortcuts.map(({ uuid, updatedAt }) => entry(`/get/${uuid}`, updatedAt)),
+    ...collections.map(({ id, updatedAt }) =>
+      entry(`/collection/${id}`, updatedAt),
+    ),
+    ...albums.map(({ id, updatedAt }) => entry(`/album/${id}`, updatedAt)),
+  ];
 }

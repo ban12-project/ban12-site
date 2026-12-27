@@ -1,10 +1,11 @@
+import { pageAlternates } from '@repo/i18n/alternates';
 import { Skeleton } from '@repo/ui/components/skeleton';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import ShortcutList from '#/components/shortcut-list';
 import { getAlbumByIdWithShortcuts, getAlbums } from '#/lib/db/queries';
-import { i18n, type Locale } from '#/lib/i18n';
+import { getDictionary, i18n, type Locale } from '#/lib/i18n';
 
 export async function generateStaticParams() {
   const albums = await getAlbums();
@@ -59,7 +60,7 @@ async function Album({
 
   return (
     <>
-      <h2 className="text-3xl font-bold">{album.title[lang]}</h2>
+      <h1 className="text-3xl font-bold">{album.title[lang]}</h1>
       <ShortcutList lang={lang} shortcuts={album.shortcuts} />
     </>
   );
@@ -73,15 +74,31 @@ export async function generateMetadata({
 
   if (!album) notFound();
 
+  const locale = lang as Locale;
+  const messages = await getDictionary(locale);
+  const title = album.title[locale];
+  const names = album.shortcuts
+    .map(({ name }) => name[locale]?.trim())
+    .filter(Boolean)
+    .slice(0, 3);
+  const overview = messages['album-overview'].replace('{name}', () => title);
+  const examples = names.length
+    ? messages['album-examples'].replace('{items}', () =>
+        new Intl.ListFormat(locale).format(names),
+      )
+    : '';
+
+  const description = [album.description[locale]?.trim(), examples]
+    .filter(Boolean)
+    .join(' ');
+
   return {
-    title: album.title[lang as Locale],
-    description: album.description[lang as Locale],
+    title,
+    description:
+      description.length < 80
+        ? [description, overview].filter(Boolean).join(' ')
+        : description,
     metadataBase: new URL(process.env.NEXT_PUBLIC_HOST_URL!),
-    alternates: {
-      canonical: `/album/${id}`,
-      languages: Object.fromEntries(
-        Object.keys(i18n.locales).map((lang) => [lang, `/${lang}/album/${id}`]),
-      ),
-    },
+    alternates: pageAlternates(i18n, lang, `/album/${id}`),
   };
 }

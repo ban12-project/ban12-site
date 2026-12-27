@@ -1,6 +1,18 @@
 {
   "description": "不止是风景，更是生活的印记。",
+  "home": {
+    "title": "Ban12｜浏览器工具、苹果快捷指令与 Web 开发笔记",
+    "description": "在浏览器里对比文本、解压文件，找一条苹果快捷指令简化日常操作，或翻阅 Coda 的 Web 开发笔记。想在附近找家餐厅，还可以打开 Follow-up 地图，看菜品和排队情况。"
+  },
+  "blog": {
+    "title": "Web 开发笔记与实战教程",
+    "description": "Coda 的中文技术博客记录了 Web 开发中的具体问题，从浏览器缓存、JavaScript 文本分割和多文件保存，到用 GitHub Actions 部署 Next.js。文章附有代码示例和配置说明。"
+  },
   "followUp": {
+    "metadata": {
+      "title": "Follow-up 餐厅地图与探店评价",
+      "description": "在 Follow-up 地图上搜索餐厅，按评分、价格、距离和排队时间筛选。打开餐厅详情可以查看菜品、服务评价和到店注意事项，结合位置和预算决定去哪里吃饭。"
+    },
     "map": {
       "searchRestaurants": "搜索餐厅",
       "useCurrentLocation": "使用当前位置",

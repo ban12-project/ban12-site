@@ -1,6 +1,6 @@
 ---
 title: "Intl.Segmenter"
-excerpt: '使用 Intl.Segmenter 替代 split 方法分割文本'
+excerpt: '做逐字动画时，如何避免把表情符号和组合字符拆开？本文对比 split 与 Intl.Segmenter 的分割结果，用 DOM 示例演示如何按用户看到的字符切分文本，再为每个字符添加动画。'
 date: '2025-04-28T10:27:31.155Z'
 author:
   name: Coda

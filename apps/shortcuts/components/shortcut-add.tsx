@@ -7,7 +7,7 @@ import { getShortcutByUuid } from '#/lib/db/queries';
 import type { Locale, Messages } from '#/lib/i18n';
 import {
   getLegacyRideCouponContent,
-  getShortcutDescription,
+  getShortcutDetail,
   rideCouponAuthorUrl,
 } from '#/lib/shortcut-content';
 
@@ -28,7 +28,7 @@ export default async function ShortcutAdd({
 
   if (!shortcut) notFound();
 
-  const description = getShortcutDescription(shortcut, lang);
+  const { name, description } = getShortcutDetail(shortcut, lang, messages);
   const legacyContent = getLegacyRideCouponContent(shortcut.uuid, lang);
   const legacyNotice = legacyContent ? (
     <div
@@ -59,7 +59,7 @@ export default async function ShortcutAdd({
         )}
       >
         <section className="p-safe-max-4 flex-1 space-y-4 overflow-auto text-center">
-          <h3 className="text-3xl font-bold">{shortcut.name[lang]}</h3>
+          <h3 className="text-3xl font-bold">{name}</h3>
 
           {description.split('\n').map((item, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: order is stable
@@ -123,9 +123,7 @@ export default async function ShortcutAdd({
           />
 
           <div className="space-y-4">
-            <h1 className="text-xl font-semibold leading-6">
-              {shortcut.name[lang]}
-            </h1>
+            <h1 className="text-xl font-semibold leading-6">{name}</h1>
 
             <Button
               className="rounded-lg py-1 text-sm"
@@ -142,8 +140,10 @@ export default async function ShortcutAdd({
 
         <div className="flex">
           <div className="flex-1 space-y-2">
-            <h5 className="font-semibold">Description</h5>
-            <p className="text-zinc-500/90">{description || '-'}</p>
+            <h5 className="font-semibold">{messages.about}</h5>
+            <p className="whitespace-pre-line text-zinc-500/90">
+              {description}
+            </p>
             {legacyNotice}
           </div>
 
