@@ -12,7 +12,9 @@ test('search referrals preserve the original landing without tagging internal li
   await expect(offer).toHaveAttribute('href', '/shop');
   await offer.click();
   await expect(page).toHaveURL('/shop');
-  const choice = page.locator('label[data-umami-event-pack="large"]');
+  const choice = page
+    .getByRole('group', { name: /品种与规格/ })
+    .locator('label[data-umami-event-pack="large"]');
   await choice.click();
   await expect(choice).toHaveAttribute(
     'data-umami-event-source',
