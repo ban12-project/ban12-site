@@ -15,8 +15,8 @@
     "system": "System"
   },
   "title": "Genvägsgalleri",
-  "title-default": "iOS-, macOS- och watchOS-automatisering, klart med ett tryck!",
-  "description": "En genväg ger ett snabbt sätt att få saker gjorda med dina appar, med bara ett tryck eller genom att fråga Siri.",
+  "title-default": "Apple-genvägar för iPhone, iPad och Mac",
+  "description": "Bläddra bland Apples genvägar efter uppgift eller sök i galleriet. Läs beskrivningen och lägg till en genväg via iCloud. Du kan också dela egna genvägar.",
   "see-all": "Se alla",
   "about": "Om denna genväg",
   "set-up-shortcut": "Ställ in genväg",
@@ -37,5 +37,8 @@
   "post": {
     "title": "Publicera genväg",
     "description": "Dela din genväg med världen"
-  }
+  },
+  "shortcut-review": "Öppna ”{name}” via iCloud. Granska åtgärderna, vilka appar som behövs och vilka data som delas innan du lägger till genvägen.",
+  "album-overview": "Utforska genvägarna i ”{name}”. Öppna en genväg för att läsa beskrivningen och följa länken till iCloud.",
+  "album-examples": "Här hittar du bland annat {items}."
 }

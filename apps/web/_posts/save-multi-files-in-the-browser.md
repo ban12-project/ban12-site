@@ -1,6 +1,6 @@
 ---
 title: "浏览器中的多文件保存"
-excerpt: '使用 File System API 访问系统文件以及文件夹'
+excerpt: '浏览器连续触发多次下载时，部分文件可能被拦截。本文用 File System Access API 让用户一次选择保存目录，逐个写入文件，并演示如何将 Fetch 返回的数据流直接写入磁盘。'
 coverImage: 'https://assets.ban12.com/blog/save-multi-files-in-the-browser/cover.png'
 date: '2024-11-28T08:52:13.575Z'
 author:

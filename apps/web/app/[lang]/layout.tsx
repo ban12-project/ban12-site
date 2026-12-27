@@ -1,3 +1,4 @@
+import { pageAlternates } from '@repo/i18n/alternates';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 
@@ -25,10 +26,10 @@ export async function generateMetadata({
   return {
     applicationName: 'Ban12',
     title: {
-      default: 'Ban12',
+      default: messages.home.title,
       template: '%s | Ban12',
     },
-    description: messages.description,
+    description: messages.home.description,
     appleWebApp: {
       capable: true,
       statusBarStyle: 'default',
@@ -38,20 +39,15 @@ export async function generateMetadata({
       telephone: false,
     },
     metadataBase: new URL(process.env.NEXT_PUBLIC_HOST_URL!),
-    alternates: {
-      canonical: '/',
-      languages: Object.fromEntries(
-        Object.keys(i18n.locales).map((lang) => [lang, `/${lang}`]),
-      ),
-    },
+    alternates: pageAlternates(i18n, lang, '/'),
     openGraph: {
       type: 'website',
       siteName: 'Ban12',
       title: {
-        default: 'Ban12',
+        default: messages.home.title,
         template: '%s | Ban12',
       },
-      description: messages.description,
+      description: messages.home.description,
     },
     icons: {
       icon: { url: '/api/og?w=48&h=48&bg=transparent', type: 'image/png' },

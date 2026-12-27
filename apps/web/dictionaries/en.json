@@ -1,6 +1,18 @@
 {
   "description": "Beyond the scenery, it's the imprint of life.",
+  "home": {
+    "title": "Ban12 | Browser Tools, Apple Shortcuts and Web Development",
+    "description": "Compare files in your browser, find an Apple Shortcut for a daily task, or read Coda’s web development notes. The Follow-up map helps you pick a restaurant nearby."
+  },
+  "blog": {
+    "title": "Web Development Notes and Tutorials",
+    "description": "Read Coda’s articles in Chinese on Next.js deployments, browser caching and JavaScript APIs. Follow the code examples for saving files and animating text."
+  },
   "followUp": {
+    "metadata": {
+      "title": "Follow-up Restaurant Map and Reviews",
+      "description": "Explore restaurants on the Follow-up map. Filter by rating, price, distance or wait time, then check the dishes and service notes before you visit."
+    },
     "map": {
       "searchRestaurants": "Search restaurants",
       "useCurrentLocation": "Use current location",

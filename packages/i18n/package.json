@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "exports": {
+    "./alternates": "./alternates.ts",
     "./client": "./client.ts",
     "./server": "./server.ts"
   },

@@ -1,4 +1,5 @@
-import type { Locale } from './i18n';
+import type { SelectShortcut } from './db/schema';
+import type { Locale, Messages } from './i18n';
 
 export const legacyRideCouponId = '836e7de3-9cd4-4fe1-8e5e-88225e2d6bef';
 export const rideCouponAuthorUrl = 'https://www.kejicut.com/854.html';
@@ -74,6 +75,39 @@ export function getShortcutDescription(
 ) {
   return (
     getLegacyRideCouponContent(shortcut.uuid, lang)?.description ??
-    shortcut.description[lang]
+    shortcut.description[lang] ??
+    ''
   );
+}
+
+// The translation fallback can copy the same text into every locale. Keep
+// the contributor's description on the page, with localized setup guidance
+// when it's missing, brief or untranslated.
+export function getShortcutDetail(
+  shortcut: Pick<SelectShortcut, 'uuid' | 'name' | 'description'>,
+  lang: Locale,
+  messages: Messages,
+) {
+  const name =
+    shortcut.name[lang]?.trim() || shortcut.name.en?.trim() || messages.title;
+  const description = getShortcutDescription(shortcut, lang).trim();
+  const summary = description.replace(/\s+/g, ' ');
+  const brief = summary.length < 100;
+  const repeated = Object.entries(shortcut.description).some(
+    ([locale, text]) => locale !== lang && text?.trim() === description,
+  );
+  if (shortcut.uuid === legacyRideCouponId || (!brief && !repeated)) {
+    return { name, description, summary };
+  }
+
+  const review = messages['shortcut-review'].replace('{name}', () => name);
+  const withReview = [summary, review].filter(Boolean).join(' ');
+  return {
+    name,
+    description: [description, review].filter(Boolean).join('\n'),
+    summary:
+      brief && withReview.length <= 170
+        ? withReview
+        : `${messages.about} · ${name} — ${summary || review}`,
+  };
 }

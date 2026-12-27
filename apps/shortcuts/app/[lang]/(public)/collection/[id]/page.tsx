@@ -1,3 +1,4 @@
+import { pageAlternates } from '@repo/i18n/alternates';
 import { Skeleton } from '@repo/ui/components/skeleton';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -85,14 +86,6 @@ export async function generateMetadata({
     title: collection.title[lang as Locale],
     description: collection.title[lang as Locale],
     metadataBase: new URL(process.env.NEXT_PUBLIC_HOST_URL!),
-    alternates: {
-      canonical: `/collection/${id}`,
-      languages: Object.fromEntries(
-        Object.keys(i18n.locales).map((lang) => [
-          lang,
-          `/${lang}/collection/${id}`,
-        ]),
-      ),
-    },
+    alternates: pageAlternates(i18n, lang, `/collection/${id}`),
   };
 }

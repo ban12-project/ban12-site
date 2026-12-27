@@ -15,8 +15,8 @@
     "system": "システム"
   },
   "title": "ショートカットギャラリー",
-  "title-default": "iOS、macOS、watchOSの自動化をワンタップで！",
-  "description": "ショートカットは、アプリでの作業を迅速に行うための簡単な方法を提供します。タップするか、Siriに頼むだけで実行できます。",
+  "title-default": "iPhone、iPad、Mac の自動化",
+  "description": "iPhone、iPad、Mac のショートカットを目的別に探したり、キーワードで検索したりできます。説明を読み、iCloud リンクから追加しましょう。自作のショートカットも共有できます。",
   "see-all": "すべて見る",
   "about": "このショートカットについて",
   "set-up-shortcut": "ショートカットを設定",
@@ -37,5 +37,8 @@
   "post": {
     "title": "ショートカットを投稿",
     "description": "あなたのショートカットを世界と共有"
-  }
+  },
+  "shortcut-review": "iCloud リンクで「{name}」を開きます。追加する前に、ショートカットアプリで実行される操作、必要なアプリ、共有されるデータを確認してください。",
+  "album-overview": "「{name}」のショートカットを一覧で探せます。各項目を開くと、説明と追加用の iCloud リンクを確認できます。",
+  "album-examples": "収録例は{items}です。"
 }

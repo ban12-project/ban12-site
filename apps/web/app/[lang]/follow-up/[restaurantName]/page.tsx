@@ -1,3 +1,4 @@
+import { pageAlternates } from '@repo/i18n/alternates';
 import { Link } from '@repo/i18n/client';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -73,7 +74,7 @@ export default async function Page({
 export async function generateMetadata({
   params,
 }: PageProps<'/[lang]/follow-up/[restaurantName]'>): Promise<Metadata> {
-  const { restaurantName } = await params;
+  const { restaurantName, lang } = await params;
   const { restaurant } =
     await getCachedRestaurantWithPostsByName(restaurantName);
 
@@ -92,15 +93,11 @@ export async function generateMetadata({
     title,
     description: `Read reviews and information about ${name}, including dishes, service quality, and more.`,
     metadataBase: new URL(process.env.NEXT_PUBLIC_HOST_URL),
-    alternates: {
-      canonical: `/follow-up/${name}`,
-      languages: Object.fromEntries(
-        Object.keys(i18n.locales).map((lang) => [
-          lang,
-          `/${lang}/follow-up/${name}`,
-        ]),
-      ),
-    },
+    alternates: pageAlternates(
+      i18n,
+      lang,
+      `/follow-up/${encodeURIComponent(name)}`,
+    ),
     openGraph: {
       title,
     },

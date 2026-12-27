@@ -2,6 +2,7 @@ import '#/app/globals.css';
 import '#/app/card-corners.css';
 
 import { GoogleAnalytics } from '@next/third-parties/google';
+import { pageAlternates } from '@repo/i18n/alternates';
 import { LocaleProvider } from '@repo/i18n/client';
 import { Toaster } from '@repo/ui/components/sonner';
 import type { Metadata, Viewport } from 'next';
@@ -28,12 +29,7 @@ export async function generateMetadata(
 
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_HOST_URL!),
-    alternates: {
-      canonical: '/',
-      languages: Object.fromEntries(
-        Object.keys(i18n.locales).map((lang) => [lang, `/${lang}`]),
-      ),
-    },
+    alternates: pageAlternates(i18n, params.lang, ''),
     title: {
       default: `${messages['title-default']} - ${messages.title}`,
       template: `%s - ${messages.title} by ${process.env.NEXT_PUBLIC_SITE_NAME}`,

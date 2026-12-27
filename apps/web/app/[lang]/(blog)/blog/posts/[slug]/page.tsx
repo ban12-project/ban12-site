@@ -1,3 +1,4 @@
+import { pageAlternates } from '@repo/i18n/alternates';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ViewTransition } from 'react';
@@ -98,20 +99,7 @@ export async function generateMetadata(
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: {
-      canonical:
-        lang === i18n.defaultLocale
-          ? `/blog/posts/${slug}`
-          : `/${lang}/blog/posts/${slug}`,
-      languages: Object.fromEntries(
-        Object.keys(i18n.locales).map((locale) => [
-          locale,
-          locale === i18n.defaultLocale
-            ? `/blog/posts/${slug}`
-            : `/${locale}/blog/posts/${slug}`,
-        ]),
-      ),
-    },
+    alternates: pageAlternates(i18n, lang, `/blog/posts/${slug}`),
     openGraph: {
       title: post.title,
       description: post.excerpt,

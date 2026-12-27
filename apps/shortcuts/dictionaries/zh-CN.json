@@ -15,8 +15,8 @@
     "system": "跟随系统"
   },
   "title": "快捷指令中心",
-  "title-default": "iOS、macOS 和 watchOS 自动化，一键搞定！",
-  "description": "快捷指令可让你使用 App 快速完成任务，只需轻点一下或询问 Siri 即可。",
+  "title-default": "iPhone、iPad 和 Mac 自动化工具",
+  "description": "按用途浏览 iPhone、iPad 和 Mac 快捷指令，搜索日常任务，查看指令说明并通过 iCloud 链接添加到「快捷指令」App。你也可以在这里分享自己制作的快捷指令。",
   "see-all": "查看全部",
   "about": "关于此快捷指令",
   "set-up-shortcut": "添加快捷指令",
@@ -37,5 +37,8 @@
   "post": {
     "title": "发布快捷指令",
     "description": "向世界分享你的快捷指令"
-  }
+  },
+  "shortcut-review": "通过 iCloud 链接打开「{name}」。添加前，请在「快捷指令」App 中逐项查看它会执行哪些操作、需要哪些 App，以及是否会向外发送数据。",
+  "album-overview": "浏览「{name}」专辑中的快捷指令，点开感兴趣的条目，查看指令说明和用于添加指令的 iCloud 链接。",
+  "album-examples": "专辑收录了{items}等快捷指令。"
 }

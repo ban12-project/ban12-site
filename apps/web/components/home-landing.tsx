@@ -93,6 +93,9 @@ export default function HomeLanding({ messages }: Props) {
           >
             {messages.description}
           </div>
+          <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+            {messages.home.description}
+          </p>
         </div>
       </div>
 

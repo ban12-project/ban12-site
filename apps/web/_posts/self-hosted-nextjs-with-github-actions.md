@@ -1,6 +1,6 @@
 ---
 title: "自动化部署 Next.js"
-excerpt: '使用 Github Actions 构建 Next.js 项目，并上传至你自己的 VPS'
+excerpt: '用 GitHub Actions 把 Next.js 应用部署到自己的 VPS。示例涵盖注入环境变量、构建并压缩文件、通过 SCP 上传，以及用 SSH 解压和重启 PM2 服务，文末附完整工作流配置。'
 coverImage: 'https://assets.ban12.com/blog/self-hosted-nextjs-with-github-actions/actions-hero.svg'
 date: '2024-06-05T01:39:53.723Z'
 author:
