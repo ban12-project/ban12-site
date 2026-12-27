@@ -69,20 +69,16 @@ export default function Season() {
                 产区参考月历，跨年排列。实际采摘日期受品种、海拔和天气影响，不代表店铺有货。
               </figcaption>
             </figure>
-            <p className="[&_span]:whitespace-nowrap">
-              这次选购页列出的是纽荷尔和福本，两种都有 <span>10 斤装</span>和{' '}
-              <span>20 斤装</span>，按整箱毛重计价。
-              <SiteLink href="/shop" data-umami-event="season_compare">
-                对比纽荷尔和福本的箱价 ↗
-              </SiteLink>
-            </p>
-            <h2>买冬橙和春橙，分别问什么？</h2>
+            <h2 id="varieties" className="scroll-mt-8">
+              奉节脐橙有哪些品种？
+            </h2>
             <p>
               <b>深秋到初冬，</b>
-              问品种和开采时间。如果喜欢酸甜相间的果子，可以请卖家描述当天试吃的感受。
+              可以问问凤早和本站列出的福本、纽荷尔，这三种都属于早熟脐橙。产区有鲜果供应到次年
+              6 月，不代表这两种能一直买到。
             </p>
             <p>
-              <b>隆冬到春节，</b>问是不是中熟品种，例如奉节本地的{' '}
+              <b>隆冬到春节，</b>可以问问中熟的{' '}
               <span className="whitespace-nowrap">72-1</span>
               。送礼时也要问清发货日期、到货地区和快递安排。
             </p>
@@ -91,6 +87,15 @@ export default function Season() {
               <span className="whitespace-nowrap">95-1</span>{' '}
               等晚熟品种，春天看到鲜橙，不妨再确认是哪天采的。
             </p>
+            <p>
+              <a href={sources.varieties}>查看国家知识产权局的品种分类</a>
+              <span className="action-caption">
+                《奉节脐橙地理标志产品保护要求》，第 1215 项，PDF。
+              </span>
+            </p>
+            <SiteLink href="/shop" data-umami-event="season_compare">
+              对比纽荷尔和福本的箱价 ↗
+            </SiteLink>
             <section id="photos" className="mt-11 scroll-mt-8">
               <h2>奉节脐橙产区实拍</h2>
               <p>

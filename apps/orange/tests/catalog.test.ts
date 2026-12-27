@@ -5,6 +5,7 @@ import {
   enquiry,
   itemUrl,
   makePacks,
+  searchReferrer,
   siteOrigin,
   sourceOf,
 } from '../app/catalog.ts';
@@ -85,6 +86,29 @@ test('Unknown campaign values cannot become source labels', () => {
     'wechat',
   );
   assert.equal(sourceOf('?utm_source=poster'), 'poster');
+  assert.equal(sourceOf('?utm_source=bing'), 'bing');
   assert.equal(sourceOf('?utm_source=custom-user-input'), undefined);
   assert.equal(sourceOf('?source=douyin'), undefined);
+});
+
+test('Search referrals use only known hosts and never include query text', () => {
+  assert.equal(
+    searchReferrer('https://m.baidu.com/s?wd=orange'),
+    'baidu_referral',
+  );
+  assert.equal(searchReferrer('https://www.baidu.com/'), 'baidu_referral');
+  assert.equal(
+    searchReferrer('https://cn.bing.com/search?q=orange'),
+    'bing_referral',
+  );
+  assert.equal(searchReferrer('https://www.bing.com/'), 'bing_referral');
+  for (const ref of [
+    '',
+    'bad',
+    'https://baidu.com.invalid/',
+    'https://www.bing.com@x.org/',
+    'https://tieba.baidu.com/',
+    'ftp://bing.com/',
+  ])
+    assert.equal(searchReferrer(ref), undefined);
 });

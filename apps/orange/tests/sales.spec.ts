@@ -1,6 +1,28 @@
 import { expect, test } from '@playwright/test';
 import { fullListing, packs, saleLink, startingPrice } from '../app/catalog';
 
+test('search referrals preserve the original landing without tagging internal links', async ({
+  page,
+}) => {
+  await page.goto('/?extra=ignored', {
+    referer: 'https://cn.bing.com/search?q=orange',
+  });
+  const offer = page.locator('[data-umami-event="shop_intro"]');
+  await expect(page.locator('.market fieldset')).toBeEnabled();
+  await expect(offer).toHaveAttribute('href', '/shop');
+  await offer.click();
+  await expect(page).toHaveURL('/shop');
+  const choice = page
+    .getByRole('group', { name: /品种与规格/ })
+    .locator('label[data-umami-event-pack="large"]');
+  await choice.click();
+  await expect(choice).toHaveAttribute(
+    'data-umami-event-source',
+    'bing_referral',
+  );
+  await expect(choice).toHaveAttribute('data-umami-event-landing', '/');
+});
+
 test('orchard photos stay separate from the selected listing', async ({
   page,
 }) => {

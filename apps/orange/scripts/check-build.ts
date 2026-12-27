@@ -15,7 +15,6 @@ assert.ok(
 const read = (file: string) => readFileSync(`.next/server/app/${file}`, 'utf8');
 const robots = read('robots.txt.body');
 const sitemap = read('sitemap.xml.body');
-const routes = ['/', '/shop', '/guide', '/season', '/fengjie'];
 const published = Array.from(
   sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),
   (m) => m[1],
@@ -24,12 +23,45 @@ const site = siteOrigin(published[0]);
 const preparing = process.argv.includes('--campaign');
 const titles = new Set<string>();
 const descriptions = new Set<string>();
+const searchTopics = {
+  '/': '奉节脐橙产自哪里',
+  '/shop': '整箱称重，含纸箱和包装',
+  '/season': '奉节脐橙有哪些品种',
+  '/guide': '10 斤装奉节脐橙大约有多少个',
+  '/fengjie': '夔门，长江三峡的西入口',
+};
+const routes = Object.keys(searchTopics);
+const verificationTags = {
+  'baidu-site-verification': process.env.NEXT_PUBLIC_BAIDU_SITE_VERIFICATION,
+  'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION,
+};
 
-for (const path of routes) {
+for (const [path, topic] of Object.entries(searchTopics)) {
   const html = read(`${path.slice(1) || 'index'}.html`);
+  const head = html.split('</head>')[0];
+  const body = html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .split('<body')[1];
+  assert.ok(body?.includes(topic), `${path} 缺少静态正文`);
+  for (const [tag, value] of Object.entries(verificationTags)) {
+    const matches = Array.from(
+      head.matchAll(/<meta name="([^"]+)" content="([^"]*)"\s*\/?>/g),
+    ).filter((m) => m[1] === tag);
+    const home = site && path === '/';
+    assert.ok(
+      matches.length <= (home ? 1 : 0),
+      `${path} 验证标签重复或出现在非正式首页`,
+    );
+    if (home && value?.trim()) {
+      assert.ok(
+        matches[0]?.[2] === value.trim(),
+        `${tag} 验证标签与配置不一致`,
+      );
+    }
+  }
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, `${path} 缺少唯一的主标题`);
-  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
-  const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+  const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = head.match(/name="description" content="([^"]+)"/)?.[1];
   assert.ok(title && !titles.has(title), `${path} 标题为空或重复`);
   assert.ok(
     description && !descriptions.has(description),
@@ -42,7 +74,8 @@ for (const path of routes) {
     // Next.js renders the root canonical and og:url as the bare origin.
     const canonical = path === '/' ? site : url;
     assert.ok(published.includes(url), `站点地图缺少 ${url}`);
-    assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
+    assert.ok(head.includes(`rel="canonical" href="${canonical}"`));
+    assert.equal(head.match(/rel="canonical"/g)?.length, 1);
     assert.ok(html.includes(`property="og:url" content="${canonical}"`));
     const schema = html.match(
       /<script type="application\/ld\+json">([^<]+)<\/script>/,
@@ -57,6 +90,14 @@ for (const path of routes) {
     if (path === '/') {
       assert.equal(data['@type'], 'WebSite');
       assert.equal(data.name, '橙野');
+      for (const route of routes.slice(1)) {
+        assert.ok(
+          body.includes(`href="${route}"`),
+          `首页缺少通向 ${route} 的普通链接`,
+        );
+      }
+    } else {
+      assert.equal(data.isPartOf.url, `${site}/`);
     }
     if (path === '/shop') {
       // Read prices from the built labels so .env.local overrides are respected.
@@ -86,7 +127,13 @@ for (const path of routes) {
           assert.ok(html.includes(`href="${variant.offers.url}"`));
         } else assert.equal(variant.offers, undefined);
       }
-      if (!labels.every(([, , label]) => label.includes('¥'))) {
+      if (labels.every(([, , label]) => label.includes('¥'))) {
+        assert.ok(body.includes('奉节脐橙多少钱一斤？'));
+        assert.equal(body.match(/<th scope="row"/g)?.length, labels.length);
+      } else {
+        assert.ok(
+          !body.includes('id="prices"') && !description.includes('每斤'),
+        );
         assert.ok(!title.includes('元起') && !description.includes('全国包邮'));
         assert.ok(!data.image.endsWith('/cards/weight.jpg'));
       }

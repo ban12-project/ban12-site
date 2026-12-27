@@ -8,20 +8,26 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { sourceOf } from './catalog';
+import { searchReferrer, sourceOf } from './catalog';
 
 const Source = createContext<string | undefined>(undefined);
 
 export function Campaign({ children }: { children: ReactNode }) {
   const [source, setSource] = useState<string>();
   useEffect(() => {
-    const channel = sourceOf(window.location.search);
+    const campaign = sourceOf(window.location.search);
+    const channel = campaign ?? searchReferrer(document.referrer);
     if (!channel) return;
-    setSource(channel);
+    // Keep clean search landings clean. Never forward referrer URLs or queries.
+    if (campaign) setSource(campaign);
+    const landing = window.location.pathname;
     function attribute(e: MouseEvent) {
       if (!(e.target instanceof Element)) return;
       const control = e.target.closest<HTMLElement>('[data-umami-event]');
-      if (control) control.dataset.umamiEventSource = channel;
+      if (control) {
+        control.dataset.umamiEventSource = channel;
+        control.dataset.umamiEventLanding = landing;
+      }
     }
     document.addEventListener('click', attribute, true);
     return () => document.removeEventListener('click', attribute, true);

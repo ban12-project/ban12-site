@@ -118,6 +118,7 @@ const channels = [
   'douyin',
   'weibo',
   'baidu',
+  'bing',
   'poster',
   'share',
   'video',
@@ -125,4 +126,20 @@ const channels = [
 export function sourceOf(search: string) {
   const source = new URLSearchParams(search).get('utm_source');
   return source && channels.includes(source) ? source : undefined;
+}
+
+// Some browsers send only the origin. A referral is not proof of an organic click.
+export function searchReferrer(referrer: string) {
+  if (!referrer) return;
+  let url: URL;
+  try {
+    url = new URL(referrer);
+  } catch {
+    return;
+  }
+  if (!['http:', 'https:'].includes(url.protocol)) return;
+  if (['baidu.com', 'www.baidu.com', 'm.baidu.com'].includes(url.hostname))
+    return 'baidu_referral';
+  if (['bing.com', 'cn.bing.com', 'www.bing.com'].includes(url.hostname))
+    return 'bing_referral';
 }

@@ -1,12 +1,14 @@
 import { ArrowRight } from 'lucide-react';
 import { ShareCards } from '../actions';
 import { SiteLink } from '../campaign';
-import { fullListing, unitPrices } from '../catalog';
+import { countRange, fullListing, unitPrices } from '../catalog';
 import { guide } from '../data';
 import { pageMetadata, Schema } from '../metadata';
 import { Footer, SiteHeader } from '../shell';
 import { Estimate } from './estimate';
 export const metadata = pageMetadata('/guide');
+const sampleJin = 9;
+const [fewest, most] = countRange(sampleJin);
 export default function Guide() {
   return (
     <>
@@ -17,7 +19,7 @@ export default function Guide() {
           <div className="article-cover weight-art">
             <div className="eyebrow">重庆奉节 · 选橙指南</div>
             <h1 className="*:whitespace-nowrap">
-              一箱脐橙，
+              奉节脐橙，
               <br />买 <span>10 斤</span>还是 <span>20 斤</span>？
             </h1>
             <p className="text-balance *:whitespace-nowrap">
@@ -28,6 +30,17 @@ export default function Guide() {
             </p>
           </div>
           <div className="article-body">
+            <h2>10 斤装奉节脐橙大约有多少个？</h2>
+            <p>
+              先称净果。假设去掉纸箱和包装后称得 {sampleJin} 斤，也就是{' '}
+              {sampleJin * 500} 克。按每个 180–250 克估算，一箱约有 {fewest}–
+              {most} 个。两个人每天各吃一个，大约能吃 {fewest / 2}–{most / 2}{' '}
+              天。
+            </p>
+            <p>
+              这里的 {sampleJin}{' '}
+              斤只用来演算。两种箱装都含包装，实际果数要看净果重量和果径。拿到实称斤数后，就可以在下方换算。
+            </p>
             <Estimate />
             <h2>纽荷尔和福本，买大箱更划算吗？</h2>
             <p>

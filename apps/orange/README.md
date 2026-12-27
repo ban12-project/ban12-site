@@ -75,6 +75,8 @@ pnpm --filter orange start
 
 ## 上架与搜索收录
 
+[百度与必应中国自然搜索](./docs/search.md)记录关键词分工、上线前结果、验证字段、IndexNow 增量通知和复查方法。
+
 Vercel 项目 `orange` 连接 `ban12-project/ban12-site`，根目录为 `apps/orange`。使用 Next.js 预设，允许读取根目录外的工作区包，开启跳过未受影响项目。影响本站的提交推送到 `main` 后自动部署到 [orange.ban12.com](https://orange.ban12.com)，其他分支生成预览。
 
 仅在 Production 设置 `NEXT_PUBLIC_SITE_URL=https://orange.ban12.com`。本地与预览环境保持留空。
@@ -86,6 +88,9 @@ Vercel 项目 `orange` 连接 `ban12-project/ban12-site`，根目录为 `apps/or
 | 变量 | 含义 |
 | --- | --- |
 | NEXT_PUBLIC_SITE_URL | 正式站点的完整 HTTPS 根地址。留空时预览页禁止收录，填写后生成规范链接、分享信息和站点地图 |
+| NEXT_PUBLIC_BAIDU_SITE_VERIFICATION | 可选，百度站点验证标签的公开 content 值，仅正式首页使用 |
+| NEXT_PUBLIC_BING_SITE_VERIFICATION | 可选，必应 msvalidate.01 标签的公开 content 值，仅正式首页使用 |
+| INDEXNOW_KEY | 可选，生产构建和提交进程使用的 IndexNow 专用值，需提前注入进程环境，详见搜索说明 |
 | NEXT_PUBLIC_GOOFISH_SMALL | 两个品种的 10 斤装商品 ID，未设置时使用已核实的商品，显式空字符串关闭 |
 | NEXT_PUBLIC_GOOFISH_LARGE | 两个品种的 20 斤装商品 ID，未设置时使用已核实的商品，显式空字符串关闭 |
 | NEXT_PUBLIC_UMAMI_SRC | 可选的 Umami 统计脚本 URL |
@@ -106,7 +111,7 @@ Vercel 项目 `orange` 连接 `ban12-project/ban12-site`，根目录为 `apps/or
 
 ### 渠道与复盘
 
-可选配置两个 Umami 变量，先确认脚本在目标地区可用并做好统计披露。脚本不可用不阻断购买。分享推广链接请用 `utm_source`，内链仅传递 `app/catalog.ts` 中已知渠道。商品链接只带商品 ID。不要在推广链接里写电话、地址或账号。
+可选配置两个 Umami 变量，先确认脚本在目标地区可用并做好统计披露。脚本不可用不阻断购买。分享推广链接请用 `utm_source`，内链仅传递 `app/catalog.ts` 中已知渠道。未指定已知渠道时，百度与必应来源域只写入点击事件，站内链接不附加搜索参数。商品链接只带商品 ID。不要在推广链接里写电话、地址或账号。
 
 | 事件 | 用途 |
 | --- | --- |

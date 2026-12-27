@@ -210,7 +210,7 @@ export default function Product({
       >
         <div className="flex flex-wrap items-center gap-x-3 xs:gap-x-[18px]">
           <Title className="my-[9px] text-[34px] leading-[1.23] tracking-[0.09em] max-[361px]:text-[28px] nav:my-3 nav:text-[clamp(38px,3.7vw,64px)]">
-            奉节脐橙
+            {standalone ? '奉节脐橙选购' : '奉节脐橙'}
           </Title>
           {(ready ? pack.price !== null : fullListing) && (
             <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-leaf max-[361px]:text-xs xs:gap-[7px] xs:text-[15px]">
