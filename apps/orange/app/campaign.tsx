@@ -37,6 +37,7 @@ export function Campaign({ children }: { children: ReactNode }) {
 
 type SiteLinkProps = ComponentProps<'a'> & {
   href: `/${string}` | `#${string}`;
+  prefetch?: boolean;
 };
 
 export function SiteLink({ href, ...props }: SiteLinkProps) {

@@ -29,6 +29,8 @@ const searchTopics = {
   '/season': '奉节脐橙有哪些品种',
   '/guide': '10 斤装奉节脐橙大约有多少个',
   '/fengjie': '夔门，长江三峡的西入口',
+  '/game': '穿过树根，回到橙花盛开的枝头',
+  '/game/basket': '点按熟橙发射',
 };
 const routes = Object.keys(searchTopics);
 const verificationTags = {
@@ -43,6 +45,16 @@ for (const [path, topic] of Object.entries(searchTopics)) {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     .split('<body')[1];
   assert.ok(body?.includes(topic), `${path} 缺少静态正文`);
+  if (path === '/') {
+    for (const route of routes.slice(1)) {
+      // Basket opens from the adventure's pause menu, covered by game.spec.ts.
+      if (route === '/game/basket') continue;
+      assert.ok(
+        body.includes(`href="${route}"`),
+        `首页缺少通向 ${route} 的普通链接`,
+      );
+    }
+  }
   for (const [tag, value] of Object.entries(verificationTags)) {
     const matches = Array.from(
       head.matchAll(/<meta name="([^"]+)" content="([^"]*)"\s*\/?>/g),
@@ -90,15 +102,13 @@ for (const [path, topic] of Object.entries(searchTopics)) {
     if (path === '/') {
       assert.equal(data['@type'], 'WebSite');
       assert.equal(data.name, '橙野');
-      for (const route of routes.slice(1)) {
-        assert.ok(
-          body.includes(`href="${route}"`),
-          `首页缺少通向 ${route} 的普通链接`,
-        );
-      }
     } else {
       assert.equal(data.isPartOf.url, `${site}/`);
     }
+    if (path === '/game')
+      assert.ok(data.image.endsWith('/game/ascent/cover.jpg'));
+    if (path === '/game/basket')
+      assert.ok(data.image.endsWith('/game/cover.jpg'));
     if (path === '/shop') {
       // Read prices from the built labels so .env.local overrides are respected.
       const labels = [
@@ -149,6 +159,20 @@ for (const [path, topic] of Object.entries(searchTopics)) {
 }
 for (const file of [
   '/cover.jpg',
+  '/game/cover.jpg',
+  '/game/basket.webp',
+  '/game/ascent/cover.jpg',
+  '/game/ascent/home.m4a',
+  '/game/ascent/atlas.webp',
+  ...['amber', 'marrow', 'cistern', 'chimney', 'terraces'].map(
+    (name) => `/game/ascent/${name}.webp`,
+  ),
+  ...['orange', 'player', 'stone', 'slice', 'boat', 'scroll', 'aperture'].map(
+    (name) => `/game/${name}.svg`,
+  ),
+  ...['gorge', 'dusk', 'night'].flatMap((name) =>
+    ['', '-square', '-tall'].map((suffix) => `/game/${name}${suffix}.webp`),
+  ),
   '/branch.webp',
   '/title-compact.webp',
   '/kuimen.webp',

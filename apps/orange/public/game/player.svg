@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>小橙子</title>
+  <defs>
+    <radialGradient id="peel" cx=".4" cy=".35" r=".72">
+      <stop stop-color="#ffdf58"/>
+      <stop offset=".45" stop-color="#ffb20f"/>
+      <stop offset=".8" stop-color="#ff710b"/>
+      <stop offset=".92" stop-color="#ed4c0e"/>
+      <stop offset="1" stop-color="#ff9f13"/>
+    </radialGradient>
+    <linearGradient id="bud" x1=".2" y1=".1" x2=".5" y2=".95">
+      <stop stop-color="#acd231"/>
+      <stop offset=".5" stop-color="#5cab36"/>
+      <stop offset="1" stop-color="#1d7335"/>
+    </linearGradient>
+    <path id="fruit" d="M63 15C87 11 113 33 114 61C116 94 92 113 65 114C34 114 11 94 14 61C16 35 38 13 63 15Z"/>
+    <path id="leaves" d="M61 23C50 27 34 21 29 9Q52 5 61 17Q67 3 98 9C90 23 77 28 61 23Z"/>
+    <g id="eye">
+      <ellipse cy="1" rx="8" ry="11" fill="#371b18"/>
+      <path fill="#8a4623" d="M-5 4Q1 10 5 4Q4 10 0 10Q-4 10-5 4"/>
+      <circle cx="-2.5" cy="-3.5" r="3.2" fill="#fffde9"/>
+    </g>
+  </defs>
+  <g fill="#fff9db" stroke="#fff9db" stroke-linejoin="round" stroke-width="10">
+    <use href="#fruit"/>
+    <use href="#leaves"/>
+  </g>
+  <use href="#fruit" fill="url(#peel)" stroke="#a9330c" stroke-width="3"/>
+  <path fill="#ff9312" d="M27 89Q43 103 63 102Q88 102 102 85C87 111 45 116 27 89"/>
+  <path fill="#ffd154" d="M25 89C39 109 74 117 93 99C78 108 47 110 25 89"/>
+  <path fill="#fff6ae" d="M27 44Q32 32 44 29C48 29 47 33 42 35L33 43Q27 50 27 44M24 51Q28 47 28 52Q27 57 24 56Q22 55 24 51"/>
+  <path fill="#fc8b15" d="M77 36L81 33Q85 37 81 38L77 36M88 41Q85 36 91 38Q93 42 88 41M51 94Q55 90 56 95L54 96ZM82 95Q85 91 88 92Q87 96 82 95"/>
+  <circle cx="51" cy="35" r="2.2" fill="#ffef8a"/>
+  <circle cx="57" cy="31" r="1.3" fill="#ffef8a"/>
+  <g fill="#ff5636">
+    <ellipse cx="30" cy="76" rx="10" ry="6" transform="rotate(-9 30 76)"/>
+    <ellipse cx="98" cy="76" rx="10" ry="6" transform="rotate(9 98 76)"/>
+  </g>
+  <path fill="none" stroke="#ffae68" stroke-width="2.6" stroke-linecap="round" d="M27 75L25 78M33 74L31 77M95 74L93 77M101 75L99 78"/>
+  <use href="#eye" x="40" y="59"/>
+  <use href="#eye" x="88" y="59"/>
+  <path fill="#481918" stroke="#481918" stroke-width="4" stroke-linejoin="round" d="M50 71Q64 75 78 71C76 95 53 95 50 71Z"/>
+  <path fill="#ff7b69" d="M55 81Q62 75 73 81Q65 93 55 81"/>
+  <path fill="#db5908" opacity=".65" d="M39 17Q60 12 89 23Q81 32 64 27L57 30L57 26Q48 27 39 17"/>
+  <use href="#leaves" fill="url(#bud)" stroke="#1c522f" stroke-width="2.6" stroke-linejoin="round"/>
+  <path fill="#217137" d="M36 12Q52 11 62 22Q71 11 91 11Q77 13 74 19L74 16L62 23Q51 17 46 18L49 16Z"/>
+  <path fill="#e6eb74" d="M34 11Q45 10 53 14L42 12ZM66 17Q73 9 90 10Q77 12 66 17"/>
+</svg>

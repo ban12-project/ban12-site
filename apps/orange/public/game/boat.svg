@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="140" viewBox="0 0 300 140">
+  <title>橙野竹篓船</title>
+  <defs>
+    <linearGradient id="wood" x1=".42" y1=".12" x2=".51" y2="1">
+      <stop stop-color="#d37632"/>
+      <stop offset=".48" stop-color="#a04b21"/>
+      <stop offset=".68" stop-color="#793114"/>
+      <stop offset="1" stop-color="#4d2115"/>
+    </linearGradient>
+    <linearGradient id="bamboo" x2=".94" y2=".12">
+      <stop stop-color="#8c4a1c"/>
+      <stop offset=".18" stop-color="#dfa048"/>
+      <stop offset=".36" stop-color="#ffc969"/>
+      <stop offset=".66" stop-color="#e99636"/>
+      <stop offset=".9" stop-color="#b65c21"/>
+      <stop offset="1" stop-color="#8f491d"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".45" y1="0" x2=".52" y2="1">
+      <stop stop-color="#ffdc79"/>
+      <stop offset=".5" stop-color="#ffce57"/>
+      <stop offset=".86" stop-color="#ed9f31"/>
+      <stop offset="1" stop-color="#bd5516"/>
+    </linearGradient>
+    <radialGradient id="inside" cx=".46" cy=".7" r=".7">
+      <stop stop-color="#c36825"/>
+      <stop offset=".65" stop-color="#8d4118"/>
+      <stop offset="1" stop-color="#4d1a10"/>
+    </radialGradient>
+    <radialGradient id="orange" cx=".32" cy=".2" r=".79">
+      <stop stop-color="#ffdb47"/>
+      <stop offset=".48" stop-color="#ff9911"/>
+      <stop offset=".93" stop-color="#ed4308"/>
+      <stop offset="1" stop-color="#ff9514"/>
+    </radialGradient>
+    <path id="hull" d="M7 60C45 80 89 88 149 88C214 88 254 79 293 54Q290 94 250 115Q235 126 211 126H83Q33 124 7 60Z"/>
+    <path id="basket" d="M41 39Q44 69 63 97Q150 124 238 96Q253 68 259 39Z"/>
+    <g id="orangelet">
+      <ellipse rx="15" ry="14" fill="url(#orange)" stroke="#ab350b" stroke-width="1.6"/>
+      <path fill="#fff19b" d="M-11-3Q-10-11-4-10C-1-8-8-3-11-3"/>
+      <path fill="#277238" stroke="#244826" stroke-width="1.5" d="M0-11Q5-21 15-18Q10-9 0-11Z"/>
+      <path fill="#9cc547" d="M3-13Q7-17 12-17Z"/>
+    </g>
+    <pattern id="weave" width="24" height="18" patternUnits="userSpaceOnUse">
+      <path fill="#88320e" opacity=".5" d="M0 0L12 7L24 0V4L15 9L24 14V18L12 11L0 18V14L9 9L0 4Z"/>
+      <path fill="#fff1a1" opacity=".7" d="M0 12L10 6L12 7L0 14ZM12 3L18 0L22 0L14 4ZM12 11L24 18H20L10 12Z"/>
+    </pattern>
+    <clipPath id="shell"><use href="#basket"/></clipPath>
+  </defs>
+  <g fill="#fff4d2" stroke="#fff4d2" stroke-width="10" stroke-linejoin="round">
+    <use href="#hull"/>
+    <use href="#basket"/>
+    <ellipse cx="150" cy="40" rx="110" ry="25"/>
+    <path d="M38 77L31 8Q20 13 8 7L16 17L8 26Q22 31 31 26L33 74ZM21 69L10 89L25 83ZM276 72L293 86L277 94Z"/>
+  </g>
+  <path fill="#48271b" d="M7 60Q160 104 293 54L232 101H77Z"/>
+  <path d="M37 77L31 10" stroke="#472519" stroke-width="5" stroke-linecap="round"/>
+  <path d="M34 71L30 12" stroke="#e1a13d" stroke-width="1.8"/>
+  <path fill="#ee3911" stroke="#8a2012" stroke-width="2" stroke-linejoin="round" d="M31 11C21 17 17 6 8 8L15 17L8 27C16 24 20 34 33 26Z"/>
+  <path fill="#ffaf20" d="M26 14L31 13L32 25L28 26ZM10 9Q17 8 25 13Q16 12 10 9"/>
+  <circle cx="31" cy="9" r="3.8" fill="#ffb33e" stroke="#7e2e13" stroke-width="1.7"/>
+  <use href="#basket" fill="url(#bamboo)" stroke="#592516" stroke-width="3.5"/>
+  <g clip-path="url(#shell)">
+    <path fill="url(#weave)" d="M40 40H260V106H40Z"/>
+    <path fill="#69260d" opacity=".55" d="M40 40Q150 75 261 40L258 55C221 80 78 77 43 55Z"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#733715" stroke-width="10" d="M63 53L77 92M103 64L110 102M198 62L190 102M237 53L224 93"/>
+      <path stroke="#ffbf53" stroke-width="6" d="M62 53L76 92M102 64L109 102M197 62L189 102M236 53L223 93"/>
+      <path stroke="#fff3a4" stroke-width="1.7" d="M65 67L73 88M102 71L107 95M193 74L189 94M233 67L225 88"/>
+    </g>
+  </g>
+  <ellipse cx="150" cy="40" rx="110" ry="25" fill="url(#rim)" stroke="#6b3216" stroke-width="3.6"/>
+  <ellipse cx="150" cy="40" rx="100" ry="16.5" fill="url(#inside)" stroke="#773816" stroke-width="2.4"/>
+  <path fill="#ffd66e" opacity=".3" d="M66 39Q86 30 154 30Q221 31 235 37Q194 31 155 33Q99 32 66 39"/>
+  <path d="M43 38C52 13 222 8 254 35" fill="none" stroke="#fff19e" stroke-width="2.8" stroke-linecap="round"/>
+  <use href="#orangelet" transform="translate(87 43) rotate(11)"/>
+  <use href="#orangelet" transform="translate(220 43) rotate(2) scale(.85)"/>
+  <use href="#orangelet" transform="translate(197 45) rotate(-13)"/>
+  <use href="#orangelet" transform="translate(112 48) rotate(10) scale(.88)"/>
+  <path fill="url(#rim)" stroke="#6b3216" stroke-width="3" d="M40 40C41 77 259 77 260 40L258 37L250 40C239 63 64 62 50 40L42 37Z"/>
+  <path fill="none" stroke="#fff295" stroke-width="3" stroke-linecap="round" d="M49 43C57 53 108 59 150 59Q226 58 244 46"/>
+  <path fill="none" stroke="#a45d1d" stroke-width="4" d="M66 49L70 58M99 54L102 63M151 56V65M199 54L196 63M235 49L230 58"/>
+  <use href="#hull" fill="url(#wood)" stroke="#431e15" stroke-width="4" stroke-linejoin="round"/>
+  <path fill="#5d2719" d="M10 63Q53 92 147 92Q248 90 290 59Q269 99 146 104Q49 101 29 91Z"/>
+  <path fill="#e0993f" stroke="#522313" stroke-width="3" stroke-linejoin="round" d="M7 60C45 80 89 88 149 88C214 88 254 79 293 54L290 66C245 96 191 98 149 98Q49 98 10 71Z"/>
+  <path fill="#ffe18c" d="M12 65C52 82 114 90 152 90Q245 89 287 60Q250 90 150 93Q59 91 12 65"/>
+  <path fill="#c96c2b" d="M30 92C65 109 170 114 238 100L225 105L243 102Q210 114 104 111L127 114Q76 114 46 104Z"/>
+  <path fill="#512317" d="M36 98C65 115 211 121 265 99C241 118 90 130 36 98M60 95L73 108L71 113L53 94ZM237 93L222 112L229 110L245 91Z"/>
+  <path fill="#f7a534" d="M49 108Q68 117 129 119L118 121L88 120Q60 116 49 108M192 119Q247 110 263 104Q243 120 192 119"/>
+  <path fill="#ef3915" stroke="#842210" stroke-width="2.5" stroke-linejoin="round" d="M20 65L29 68L22 84L10 89L15 78ZM268 68L278 63L284 80L293 86L284 87L279 94Z"/>
+  <path fill="#ffb21d" d="M21 67L23 68L13 86ZM269 69L272 68L278 82Z"/>
+  <g transform="translate(150 96)">
+    <path fill="#872411" d="M-19 2Q0-26 19 2Q0 30-19 2"/>
+    <circle r="17" fill="#d9320e" stroke="#ffcf62" stroke-width="3.4"/>
+    <path fill="#ffda62" d="M0-5C-5-12-14-3-8 6C-4 13 8 12 10 2C11-5 6-9 0-5ZM0-6Q-8-6-9-12Q-2-13 0-6M0-6Q3-13 9-12Q7-6 0-6"/>
+    <path fill="#fff8bd" d="M-7 0Q-7-5-2-5L-6 0Z"/>
+  </g>
+</svg>

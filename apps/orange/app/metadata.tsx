@@ -12,6 +12,16 @@ export const pages = {
     description:
       '十元纸币背面的峡口在哪里？从重庆奉节的白帝城向东望，赤甲山和白盐山隔江相对，这就是夔门。对照瞿塘峡实景，读李白、杜甫和刘禹锡的四首唐诗。',
   },
+  '/game': {
+    title: '一粒橙光｜奉节脐橙横版冒险 · 橙野',
+    description:
+      '带一粒发光的汁胞沿树根攀爬，潜入暗河，借水珠跃出蒸泉，回到奉节橙园的枝头。五章各藏一朵橙花，通关后也能回头找。需要支持 WebGPU 的浏览器。',
+  },
+  '/game/basket': {
+    title: '一篓好橙｜奉节脐橙弹球小游戏 · 橙野',
+    description:
+      '在夔门山水间弹出小橙子，借青石和橙片的弹力连摘熟橙。江上的竹篓接住小橙子就能多投一次。试试十二关能攒几颗星。需要支持 WebGPU 的浏览器。',
+  },
   '/shop': {
     title: fullListing
       ? '奉节脐橙多少钱一斤？10 斤和 20 斤装价格 - 橙野'
@@ -34,6 +44,22 @@ export const pages = {
 type Path = keyof typeof pages;
 
 function shareImage(path: Path) {
+  if (path === '/game') {
+    return {
+      url: '/game/ascent/cover.jpg',
+      width: 1200,
+      height: 630,
+      alt: '一粒橙光的开场画面，发着金光的汁胞停在起点，前方的平台逐级升高',
+    };
+  }
+  if (path === '/game/basket') {
+    return {
+      url: '/game/cover.jpg',
+      width: 1200,
+      height: 630,
+      alt: '一篓好橙第一关，江上的竹篓船正等着接住小橙子',
+    };
+  }
   const card = {
     '/': undefined,
     '/fengjie': cards[0],
