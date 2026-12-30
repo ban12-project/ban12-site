@@ -13,7 +13,7 @@ import { type Atlas, levels, loadAtlas, type Mode, tiles } from './atlas';
 import { createAura } from './aura';
 import { createFruitGeometry } from './fruit';
 import fruitShader from './fruit.wgsl';
-import type { Sprite, View } from './renderer';
+import type { Progress, Sprite, View } from './renderer';
 import { createSpray } from './spray';
 import shader from './sprites.wgsl';
 import waterShader from './water.wgsl';
@@ -87,15 +87,29 @@ export async function openGpu(
   mode: Mode,
   signal: AbortSignal,
   lost: () => void,
+  progress: Progress,
 ) {
   signal.throwIfAborted();
   const withWater = mode === 'ascent';
+  // Weight the startup milestones, not elapsed time. Most of the work on
+  // a cold connection is the atlas, which we can measure byte for byte.
+  let last = 6;
+  progress({ step: 'download', percent: last });
+  function received(fraction: number) {
+    const percent = 6 + Math.floor(fraction * 72);
+    if (percent <= last || signal.aborted) return;
+    last = percent;
+    progress({ step: fraction === 1 ? 'decode' : 'download', percent });
+  }
   // Adapter negotiation and image decoding have no mutual dependency.
   // Do not retain the decoded image once its five subregions are enqueued.
   const [sheet, gpu] = await Promise.all([
-    loadAtlas(mode, signal).then((atlas) => {
+    loadAtlas(mode, signal, received).then((atlas) => {
       const close = () => atlas.source.close();
+      if (signal.aborted) close();
+      signal.throwIfAborted();
       signal.addEventListener('abort', close, { once: true });
+      progress({ step: 'graphics', percent: 84 });
       return { atlas, close };
     }),
     connect(signal, lost),
@@ -190,13 +204,25 @@ export async function openGpu(
   const water = withWater ? waterLayer(gpu) : undefined;
   const spray = withWater ? createSpray(gpu) : undefined;
   const aura = withWater ? createAura(gpu) : undefined;
-  await Promise.all([
+  const pipelines = [
     batch.compile(screen),
     fruitBatch.compile(screen),
     water?.batch.compile(screen),
     aura?.batch.compile(screen),
     spray?.batch.compile(screen),
-  ]);
+  ].filter((job) => job !== undefined);
+  let compiled = 0;
+  progress({ step: 'graphics', percent: 90 });
+  await Promise.all(
+    pipelines.map(async (job) => {
+      await job;
+      signal.throwIfAborted();
+      progress({
+        step: 'graphics',
+        percent: 90 + Math.floor((++compiled * 8) / pipelines.length),
+      });
+    }),
+  );
   await gpu.settled();
   signal.throwIfAborted();
 

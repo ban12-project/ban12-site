@@ -33,6 +33,7 @@ import {
 } from 'react';
 import { SiteLink } from '../../campaign';
 import { useDialog, useDialogState } from '../../use-dialog';
+import { initialLoad, LoadMeter } from '../load-meter';
 import styles from './adventure.module.css';
 import { Chart } from './chart';
 import { DetailView } from './detail';
@@ -297,6 +298,7 @@ export default function Adventure() {
   const resume = useRef<ReturnType<Controls['dispose']> | undefined>(undefined);
   const [status, update] = useState(() => hud(createWorld()));
   const [loading, setLoading] = useState<Status>('loading');
+  const [progress, setProgress] = useState(initialLoad);
   const [menu, show] = useDialogState<Menu | null>(null);
   const display = useCallback(
     (pose?: Detail) => controls.current?.detail(pose),
@@ -309,6 +311,7 @@ export default function Adventure() {
     const play = mount(field.current, resume.current, {
       update,
       loading: setLoading,
+      progress: setProgress,
       panel: show,
     });
     controls.current = play;
@@ -563,10 +566,8 @@ export default function Adventure() {
         </>
       )}
 
-      {loading === 'loading' && (
-        <div role="status" className={styles.loading}>
-          果粒正在醒来…
-        </div>
+      {(loading === 'loading' || ready) && (
+        <LoadMeter mode="ascent" state={progress} />
       )}
       {loading !== 'loading' && !ready && (
         <Recover state={loading} retry={() => controls.current?.load()} />

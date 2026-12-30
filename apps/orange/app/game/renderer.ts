@@ -51,6 +51,13 @@ export type Renderer = {
   dispose(): void;
 };
 
+export type Startup = {
+  percent: number;
+  step: 'boot' | 'download' | 'decode' | 'graphics' | 'ready';
+};
+
+export type Progress = (state: Startup) => void;
+
 // A returning React Activity can mount on the same canvas while an earlier
 // atlas or pipeline is still loading. Only the latest mount owns its surface.
 const owners = new WeakMap<HTMLCanvasElement, AbortController>();
@@ -59,11 +66,19 @@ export async function createRenderer(
   gpuCanvas: HTMLCanvasElement,
   mode: Mode,
   onLost: () => void,
+  lifetime: AbortSignal,
+  progress: Progress,
 ): Promise<Renderer> {
+  lifetime.throwIfAborted();
   owners.get(gpuCanvas)?.abort();
+  progress({ step: 'boot', percent: 0 });
   if (!globalThis.navigator?.gpu) throw new Error('当前浏览器无法使用 WebGPU');
   const controller = new AbortController();
   const { signal } = controller;
+  lifetime.addEventListener('abort', () => controller.abort(), {
+    once: true,
+    signal,
+  });
   owners.set(gpuCanvas, controller);
   signal.addEventListener(
     'abort',
@@ -83,10 +98,11 @@ export async function createRenderer(
 
   try {
     const { openGpu } = await import('./gpu');
-    const render = await openGpu(gpuCanvas, mode, signal, lost);
+    const render = await openGpu(gpuCanvas, mode, signal, lost, progress);
     signal.throwIfAborted();
     gpuCanvas.dataset.renderer = 'vgpu';
     ready = true;
+    progress({ step: 'ready', percent: 100 });
     return {
       draw: submissions(signal, render, lost),
       dispose() {

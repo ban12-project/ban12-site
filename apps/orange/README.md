@@ -62,6 +62,8 @@
 
 两款游戏都需要支持 WebGPU 的浏览器并开启硬件加速。每款游戏只有一张画布，共用延迟加载的 [vgpu 渲染器](./app/game/gpu.ts)。素材载入失败可以重试。图形设备中断时，本局状态保留在页面内，点「重试」可继续。
 
+首次进入时，嫩叶标出游戏的启动进度。图集下载占 72%，按实际接收的字节更新。其余进度随渲染模块载入、图集解码、设备就绪和着色器编译完成而推进。画面准备好就能操作，无需等待进度条淡出。背景插画、后续章节和首次操作后才播放的音乐不计入进度。
+
 前景精灵和各级缩小贴图（mip）预先打包在两张图集里。冒险用 `public/game/ascent/atlas.webp`，弹球用 `public/game/basket.webp`。修改 [冒险前景原图](./scripts/game/art/)、弹球贴图或图集绘制代码后，手动运行一次 `pnpm --filter orange assets:game`，将生成的图集随改动一起提交。日常构建直接使用这两张图集。五章背景单独存放在 `public/game/ascent/`，依次为 `amber.webp`、`marrow.webp`、`cistern.webp`、`chimney.webp` 和 `terraces.webp`。
 
 [玩法调研](./docs/game-research.md)解释关卡和动作的取舍。[美术和渲染说明](./docs/game-art.md)记录建模、光效和素材来源。

@@ -17,6 +17,7 @@ import { useDialog, useDialogState } from '../use-dialog';
 import { createGame, goldGuide, levels, type Game as Round } from './engine';
 import styles from './game.module.css';
 import { scenery } from './levels';
+import { initialLoad, LoadMeter } from './load-meter';
 import { Dialog, type Panel } from './panels';
 import {
   type BoardStatus,
@@ -117,6 +118,7 @@ export default function Game() {
   const [panel, show] = useDialogState<Panel | null>(null);
   const [enabled, setEnabled] = useState(true);
   const [status, setStatus] = useState<BoardStatus>('loading');
+  const [loading, setLoading] = useState(initialLoad);
   const helpId = useId();
 
   useEffect(() => {
@@ -131,6 +133,7 @@ export default function Game() {
       previous?.sound ?? true,
       {
         status: setStatus,
+        progress: setLoading,
         change: setScore,
         win(round) {
           progress = recordWin(progress, round);
@@ -236,8 +239,10 @@ export default function Game() {
             {score.combo} 连摘
           </span>
         )}
-        {status === 'loading' && <span className={styles.wait}>正在装篓…</span>}
       </button>
+      {(status === 'loading' || ready) && (
+        <LoadMeter mode="basket" state={loading} />
+      )}
       <div className={styles.tip}>
         {goldGuide(score) ? (
           <Sparkles size={19} color="#ffd35d" aria-hidden="true" />

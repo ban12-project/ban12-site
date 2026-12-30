@@ -10,7 +10,7 @@ import {
   step,
   WIDTH,
 } from './engine';
-import { createRenderer, type Renderer } from './renderer';
+import { createRenderer, type Progress, type Renderer } from './renderer';
 import { createScene } from './scene';
 import { createSounds } from './sound';
 
@@ -44,6 +44,7 @@ export type BoardStatus = 'loading' | 'ready' | 'failed' | 'lost';
 
 type Hooks = {
   status(state: BoardStatus): void;
+  progress: Progress;
   change(score: Scoreboard): void;
   win(score: Scoreboard): void;
   panel(name: 'pause' | 'result'): void;
@@ -367,7 +368,13 @@ export function mountBoard(
       release();
       hooks.status(reason);
     }
-    void createRenderer(gpu, 'basket', () => fail('lost')).then(
+    void createRenderer(
+      gpu,
+      'basket',
+      () => fail('lost'),
+      signal,
+      hooks.progress,
+    ).then(
       (r) => {
         if (!active || signal.aborted) return r.dispose();
         renderer = r;

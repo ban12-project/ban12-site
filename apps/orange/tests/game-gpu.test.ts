@@ -1,8 +1,56 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { levels, sheets } from '../app/game/atlas.ts';
+import { levels, readAtlas, sheets } from '../app/game/atlas.ts';
 import { submissions } from '../app/game/submissions.ts';
+
+test('atlas loading follows bytes even with a split WebP header and no usable content length', async () => {
+  const file = readFileSync(
+    new URL(`../public${sheets.basket.url}`, import.meta.url),
+  );
+  const half = Math.floor(file.length / 2);
+  for (const headers of [
+    new Headers({ 'content-length': String(file.length) }),
+    new Headers(),
+    new Headers({ 'content-encoding': 'br', 'content-length': '28' }),
+  ]) {
+    const fractions: number[] = [];
+    const stream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(file.subarray(0, 5));
+        controller.enqueue(file.subarray(5, half));
+        controller.enqueue(file.subarray(half));
+        controller.close();
+      },
+    });
+    const atlas = await readAtlas(new Response(stream, { headers }), (p) =>
+      fractions.push(p),
+    );
+    assert.deepEqual(fractions.slice(-2), [half / file.length, 1]);
+    assert.ok(fractions.every((p, i) => p > (fractions[i - 1] ?? 0)));
+    assert.deepEqual(Buffer.from(await atlas.arrayBuffer()), file);
+  }
+});
+
+test('a dropped atlas stream never reports a completed download', async () => {
+  let progress = 0;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(25));
+    },
+    pull(controller) {
+      controller.error(new Error('disconnected'));
+    },
+  });
+  const response = new Response(body, { headers: { 'content-length': '100' } });
+  await assert.rejects(
+    readAtlas(response, (p) => {
+      progress = p;
+    }),
+    /disconnected/,
+  );
+  assert.equal(progress, 0.25);
+});
 
 test('WebP bundles have room for the full premultiplied texture pyramid', () => {
   for (const sheet of Object.values(sheets)) {

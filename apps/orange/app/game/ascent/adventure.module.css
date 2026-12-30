@@ -103,6 +103,9 @@
   filter: drop-shadow(0 2px 5px #000e22ab);
   z-index: 2;
 }
+.stage[data-status="loading"] .hud {
+  visibility: hidden;
+}
 .crop,
 .buttons,
 .chapter,
@@ -996,7 +999,6 @@
   }
 }
 @media (scripting: none) {
-  .stage > div[role="status"],
   .hud {
     display: none;
   }

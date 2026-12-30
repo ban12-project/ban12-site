@@ -1,5 +1,6 @@
 import {
   createRenderer,
+  type Progress,
   type Renderer,
   type Sprite,
   type View,
@@ -71,6 +72,7 @@ export type Hud = ReturnType<typeof hud>;
 type Hooks = {
   update(status: Hud): void;
   loading(state: Status): void;
+  progress: Progress;
   panel(menu: Menu): void;
 };
 
@@ -374,14 +376,17 @@ export function mount(
     if (loading || renderer || signal.aborted) return;
     loading = true;
     hooks.loading('loading');
-    void createRenderer(surface, 'ascent', lost).then((r) => {
-      if (signal.aborted) return r.dispose();
-      renderer = r;
-      hooks.loading('ready');
-      if (view && scene.length) renderer.draw(scene, view);
-      if (started && sound && !paused) audio.unlock();
-      request();
-    }, lost);
+    void createRenderer(surface, 'ascent', lost, signal, hooks.progress).then(
+      (r) => {
+        if (signal.aborted) return r.dispose();
+        renderer = r;
+        hooks.loading('ready');
+        if (view && scene.length) renderer.draw(scene, view);
+        if (started && sound && !paused) audio.unlock();
+        request();
+      },
+      lost,
+    );
   }
   update();
   queueMicrotask(load);

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { sheets } from '../app/game/atlas';
 import { HEIGHT, WIDTH } from '../app/game/levels';
 
 // Match the adapter used by the site's existing WebGPU scroll film tests.
@@ -14,6 +15,66 @@ test.use({
           ],
   },
 });
+
+for (const [route, sheet] of [
+  ['/game', sheets.ascent],
+  ['/game/basket', sheets.basket],
+] as const) {
+  test(`${route} shows real startup progress and releases the playfield when ready`, async ({
+    page,
+  }) => {
+    // Hold each response at two byte boundaries without slowing unrelated assets.
+    await page.addInitScript((asset) => {
+      const request = window.fetch.bind(window);
+      window.fetch = async (...args) => {
+        const response = await request(...args);
+        if (!response.url.endsWith(asset)) return response;
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const a = Math.ceil(bytes.length / 4);
+        const b = Math.ceil(bytes.length * 0.75);
+        return new Response(
+          new ReadableStream({
+            start(controller) {
+              controller.enqueue(bytes.subarray(0, a));
+              window.addEventListener(
+                'more-art',
+                () => {
+                  controller.enqueue(bytes.subarray(a, b));
+                },
+                { once: true },
+              );
+              window.addEventListener(
+                'finish-art',
+                () => {
+                  controller.enqueue(bytes.subarray(b));
+                  controller.close();
+                },
+                { once: true },
+              );
+            },
+          }),
+        );
+      };
+    }, sheet.url);
+    await page.goto(route);
+    const bar = page.getByRole('progressbar', { name: '游戏加载进度' });
+    const meter = page.locator('[data-loaded="false"]', { has: bar });
+    await expect(bar).toHaveAttribute('value', '24');
+    await expect(meter).toContainText('正在加载素材');
+    await expect(meter).toContainText('24%');
+    await expect(meter).toBeInViewport({ ratio: 1 });
+    await page.evaluate(() => window.dispatchEvent(new Event('more-art')));
+    await expect(bar).toHaveAttribute('value', '60');
+    await expect(meter).toContainText('60%');
+    await expect(page.locator('canvas[data-renderer]')).toHaveCount(0);
+    await page.evaluate(() => window.dispatchEvent(new Event('finish-art')));
+    await expect(page.locator('canvas[data-renderer="vgpu"]')).toBeVisible();
+    await expect(bar).toBeHidden();
+    await expect(
+      page.locator('progress[aria-label="游戏加载进度"]'),
+    ).toHaveAttribute('value', '100');
+  });
+}
 
 function controls(page: Page) {
   const button = (name: string | RegExp) => page.getByRole('button', { name });

@@ -341,7 +341,6 @@
   );
 }
 .combo,
-.wait,
 .points span {
   position: absolute;
   left: 50%;
@@ -361,10 +360,6 @@
   top: 8.421%;
   font: 400 8cqw / 1 var(--script);
   transform: translate(-50%, -50%) rotate(-6deg);
-}
-.wait {
-  top: 44%;
-  font-size: 18px;
 }
 .tip {
   position: absolute;

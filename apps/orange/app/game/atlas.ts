@@ -78,14 +78,55 @@ export function levels({ width, height }: Atlas['layout']) {
   return regions;
 }
 
+// The stream is already decoded by fetch. If a proxy compresses the response
+// or omits Content-Length, WebP's RIFF header gives the original file size.
+export async function readAtlas(
+  response: Response,
+  received: (fraction: number) => void,
+) {
+  if (!response.ok || !response.body) throw new Error('读取游戏图集失败');
+  let total = response.headers.has('content-encoding')
+    ? 0
+    : Number(response.headers.get('content-length'));
+  const header = new Uint8Array(12);
+  let bytes = 0;
+  const measured = response.body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, output) {
+        if (!total && bytes < header.length) {
+          header.set(chunk.subarray(0, header.length - bytes), bytes);
+          if (bytes + chunk.length >= header.length) {
+            const view = new DataView(header.buffer);
+            if (
+              view.getUint32(0) === 0x52494646 &&
+              view.getUint32(8) === 0x57454250
+            )
+              total = view.getUint32(4, true) + 8;
+          }
+        }
+        bytes += chunk.byteLength;
+        if (total > 0 && bytes < total) received(bytes / total);
+        output.enqueue(chunk);
+      },
+    }),
+  );
+  const data = await new Response(measured, {
+    headers: { 'Content-Type': 'image/webp' },
+  }).blob();
+  received(1);
+  return data;
+}
+
 export async function loadAtlas(
   mode: Mode,
   signal: AbortSignal,
+  received: (fraction: number) => void,
 ): Promise<Atlas> {
   const layout = sheets[mode];
   const response = await fetch(layout.url, { signal });
-  if (!response.ok) throw new Error('读取游戏图集失败');
-  const source = await createImageBitmap(await response.blob(), {
+  const data = await readAtlas(response, received);
+  signal.throwIfAborted();
+  const source = await createImageBitmap(data, {
     premultiplyAlpha: 'premultiply',
   });
   if (
