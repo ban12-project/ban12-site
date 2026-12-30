@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>枝头熟橙</title>
+  <defs>
+    <radialGradient id="peel" cx=".31" cy=".24" r=".8">
+      <stop stop-color="#ffde66"/>
+      <stop offset=".32" stop-color="#ffa608"/>
+      <stop offset=".64" stop-color="#ff6606"/>
+      <stop offset=".89" stop-color="#e23c0b"/>
+      <stop offset="1" stop-color="#ff8a1c"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1=".1" x2=".48" y2="1">
+      <stop stop-color="#8db332"/>
+      <stop offset=".45" stop-color="#419037"/>
+      <stop offset="1" stop-color="#14563c"/>
+    </linearGradient>
+    <path id="fruit" d="M63 15C89 11 110 32 113 55C118 84 99 111 70 114C42 117 16 99 14 70C11 39 31 13 63 15Z"/>
+    <path id="sprig" d="M56 27Q62 20 62 10L67 10L66 19C76 6 94 4 114 12C106 29 83 35 66 24L63 30Z"/>
+  </defs>
+  <g fill="#fff4d2" stroke="#fff4d2" stroke-width="10" stroke-linejoin="round">
+    <use href="#fruit"/>
+    <use href="#sprig"/>
+  </g>
+  <use href="#fruit" fill="url(#peel)" stroke="#b34314" stroke-width="2.5"/>
+  <path fill="#d94409" opacity=".38" d="M24 86Q41 102 61 101Q99 99 111 61C107 90 91 109 61 110Q44 108 35 99Q42 103 48 103Q35 100 24 86"/>
+  <path fill="#ffb12c" d="M20 77C31 106 64 116 88 103Q76 113 54 110Q28 104 20 77"/>
+  <path fill="#ffde55" d="M18 58C19 38 36 20 54 19C37 24 24 37 18 58"/>
+  <path fill="#ffd84e" opacity=".75" d="M22 61Q24 37 45 29L42 33L53 30L42 38L43 39L33 47L35 48L26 58L27 53Z"/>
+  <path fill="#fff6b2" d="M28 47C29 39 40 29 48 31C52 34 40 38 36 43Q28 53 28 47M27 51Q31 50 29 54Q26 59 25 55Q24 53 27 51"/>
+  <g fill="#ffde5a">
+    <circle cx="43" cy="46" r="2.2"/>
+    <circle cx="51" cy="39" r="1.5"/>
+    <circle cx="34" cy="56" r="1.5"/>
+    <circle cx="28" cy="64" r="1.7"/>
+    <circle cx="58" cy="47" r="1.2"/>
+    <circle cx="42" cy="64" r="1.3"/>
+    <circle cx="53" cy="56" r="1.6"/>
+    <circle cx="65" cy="39" r="1.6"/>
+    <circle cx="75" cy="46" r="1.1"/>
+    <circle cx="35" cy="75" r="1.3"/>
+  </g>
+  <path fill="#c9380c" opacity=".65" d="M72 81q3-2 4 1q-1 4-4 2zM86 69q4 1 1 4q-4-1-1-4M90 83q5-3 3 2q-3 3-3-2M101 71q2-3 2 1q-2 4-2-1M82 93q4-3 3 1q-4 2-3-1M93 56q2-2 3 0q-1 4-3 0M68 96q3-2 4 0q-1 3-4 0M51 85q-1-4 3-1q0 3-3 1M85 78q-2 2-3 0q1-3 3 0"/>
+  <path fill="#ff9730" d="M69 87l5-2q-1 3-5 2M92 89l5-4q-2 5-5 4M85 74l4-2q-1 4-4 2M99 65l3-5q0 5-3 5M55 79l4-1q-2 4-4 1"/>
+  <path fill="#a9360a" opacity=".47" d="M50 26Q74 15 96 35Q84 39 69 30L64 33L61 28L51 29L56 25Z"/>
+  <path fill="#516126" d="M45 22Q58 20 60 23Q62 16 61 10L67 9L65 22L76 26L65 27L62 32L59 27L51 28L56 24Z"/>
+  <path fill="#b6be4a" d="M51 22L60 23L57 24Z M61 17L63 11L64 16L61 24Z"/>
+  <path fill="url(#leaf)" stroke="#224a2c" stroke-width="2.4" stroke-linejoin="round" d="M65 22Q79-1 114 12C101 33 81 32 65 22Z"/>
+  <path fill="#1a573b" d="M66 22Q83 14 100 14L88 18L99 17L83 20L88 24L77 22L81 25Z"/>
+  <path fill="#bed553" d="M66 23Q82 12 105 13Q85 15 66 23M72 18Q80 10 95 10Q83 12 72 18"/>
+</svg>

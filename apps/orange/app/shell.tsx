@@ -100,7 +100,10 @@ export function HeaderMenu({
   useLayoutEffect(() => () => setOpen(false), []);
   return (
     <>
-      <nav aria-label={label} className="site-menu hidden nav:flex">
+      <nav
+        aria-label={label}
+        className={`site-menu hidden nav:flex ${home ? 'nav:max-[920px]:gap-[11px] wide:gap-[clamp(26px,2.7vw,64px)]' : ''}`}
+      >
         {links}
       </nav>
       <div className="flex items-center gap-[9px] max-[361px]:gap-1.5 wide:gap-[18px]">

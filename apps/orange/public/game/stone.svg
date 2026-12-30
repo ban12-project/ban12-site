@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>流云青玉</title>
+  <defs>
+    <radialGradient id="jade" cx=".36" cy=".27" r=".76">
+      <stop stop-color="#9fe3be"/>
+      <stop offset=".25" stop-color="#65c4a3"/>
+      <stop offset=".5" stop-color="#2d9783"/>
+      <stop offset=".82" stop-color="#126052"/>
+      <stop offset="1" stop-color="#103f39"/>
+    </radialGradient>
+    <linearGradient id="light" x1=".3" y1=".1" x2=".55" y2="1">
+      <stop stop-color="#9bffd1" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#60c49b" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#def896"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="55" fill="#fff8dd"/>
+  <circle cx="64" cy="64" r="49.5" fill="url(#jade)" stroke="#133e36" stroke-width="3"/>
+  <path fill="#c8f5bd" opacity=".38" d="M18 71C15 31 57 2 91 27C48 11 22 45 18 71"/>
+  <path fill="#0e574f" opacity=".42" d="M24 46C37 36 61 32 85 41L75 41Q96 44 105 56C81 42 65 50 39 45L49 44Q34 41 24 46"/>
+  <path fill="#cdffe0" opacity=".28" d="M31 80Q41 86 57 85Q85 86 103 58C98 74 83 87 70 89Q87 86 98 76Q84 95 59 93Q39 92 31 80"/>
+  <path fill="url(#light)" d="M27 79C45 116 104 90 108 57C113 86 94 105 70 109Q39 111 27 79"/>
+  <path fill="#eeffde" d="M31 39C32 32 47 22 52 25C56 28 49 30 42 37Q30 47 31 39M28 45Q34 44 31 50C26 58 22 53 28 45"/>
+  <path fill="#0e5146" opacity=".7" d="M22 80Q27 63 41 61Q46 49 56 51C62 35 86 38 89 56C108 60 103 84 86 84Q37 74 22 80"/>
+  <path fill="#fffcdb" d="M22 78Q29 62 40 59Q44 46 55 48C64 31 86 37 89 53C105 56 103 77 89 80C68 84 45 64 22 78M44 61C56 61 76 75 86 73Q98 69 91 61C88 58 82 58 78 63C81 50 69 40 59 53Q65 49 72 53C79 59 70 70 62 62Q71 63 67 58Q63 55 58 61L55 62Q51 50 44 61"/>
+  <path fill="#d6ffce" d="M27 82Q42 68 76 84Q46 79 27 82M78 65C87 57 94 71 78 69Q86 65 78 65"/>
+  <path fill="#c4ffe4" d="M79 102Q96 94 104 76Q100 96 79 102"/>
+</svg>

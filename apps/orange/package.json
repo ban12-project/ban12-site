@@ -6,6 +6,7 @@
     "dev": "next dev --port 3018",
     "build": "node --experimental-strip-types scripts/prepare-indexnow.ts && next build",
     "test:camera": "node --experimental-strip-types --test tests/camera.test.ts",
+    "assets:game": "node --experimental-strip-types scripts/game/assets.ts",
     "assets:film": "node --experimental-strip-types scripts/film/assets.ts",
     "render:film": "node --experimental-strip-types scripts/film/render.ts",
     "export:film": "node --experimental-strip-types scripts/film/advert.ts",

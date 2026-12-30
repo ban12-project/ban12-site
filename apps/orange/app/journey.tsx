@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronsDown,
+  Gamepad2,
   Plus,
   ShoppingBag,
   X,
@@ -68,6 +69,18 @@ function Header({ page }: { page: number }) {
             ))}
             <SiteLink href="/fengjie">白帝城与夔门</SiteLink>
             <SiteLink href="/guide">选橙指南</SiteLink>
+            <SiteLink
+              href="/game"
+              className="inline-flex items-center gap-1 no-script:hidden"
+              data-umami-event="game_intro"
+            >
+              <Gamepad2
+                size={19}
+                aria-hidden="true"
+                className="nav:max-[920px]:hidden"
+              />
+              一粒橙光
+            </SiteLink>
           </>
         }
       >
