@@ -126,10 +126,13 @@ export function Voxel() {
   const { scene } = useGLTF('/dog.glb');
   const voxelsPerModel = React.useMemo(() => voxelizeModel(scene), [scene]);
 
-  const { gl, camera } = useThree();
-  gl.shadowMap.enabled = true;
-  gl.shadowMap.type = THREE.PCFSoftShadowMap;
-  gl.setScissorTest(true);
+  const gl = useThree((state) => state.gl);
+  const camera = useThree((state) => state.camera);
+
+  React.useEffect(() => {
+    gl.shadowMap.enabled = true;
+    gl.shadowMap.type = THREE.PCFShadowMap;
+  }, [gl]);
 
   useFrame(() => {
     lightHolderRef.current?.quaternion.copy(camera.quaternion);
@@ -190,7 +193,7 @@ function VoxelMesh({ voxelsPerModel }: { voxelsPerModel: Voxel[] }) {
     return v;
   }, []);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (!instancedMeshRef.current) return;
 
     const voxels = [];
@@ -214,7 +217,9 @@ function VoxelMesh({ voxelsPerModel }: { voxelsPerModel: Voxel[] }) {
       instancedMeshRef.current.setMatrixAt(i, dummy.matrix);
     }
     instancedMeshRef.current.instanceMatrix.needsUpdate = true;
-    instancedMeshRef.current.instanceColor!.needsUpdate = true;
+    if (instancedMeshRef.current.instanceColor) {
+      instancedMeshRef.current.instanceColor.needsUpdate = true;
+    }
 
     setVoxels(voxels);
   }, [dummy, voxelsPerModel, randomCoordinate]);

@@ -52,31 +52,66 @@ const components: { title: string; href: string; description: string }[] = [
   },
 ];
 
-export default function HomeHeader() {
+export interface HomeHeaderProps {
+  variant?: 'default' | 'immersive';
+}
+
+export default function HomeHeader({ variant = 'default' }: HomeHeaderProps) {
+  const isImmersive = variant === 'immersive';
+
   return (
-    <header className="border-b px-4">
+    <header
+      className={
+        isImmersive
+          ? 'fixed inset-x-0 top-0 z-30 px-4 text-slate-100'
+          : 'relative z-20 border-b bg-background px-4'
+      }
+    >
       <nav className="container mx-auto flex h-16 w-full gap-8 items-center justify-between md:justify-start">
-        <Link href="/" className="text-lg font-bold">
+        <Link
+          href="/"
+          className={
+            isImmersive
+              ? 'text-lg font-bold tracking-tight text-white drop-shadow-sm'
+              : 'text-lg font-bold'
+          }
+        >
           Ban12
         </Link>
-        <NavMenu />
+        <NavMenu isImmersive={isImmersive} />
       </nav>
     </header>
   );
 }
 
-function NavMenu() {
+function NavMenu({ isImmersive }: { isImmersive: boolean }) {
   const ref = React.useRef<{ toggle: () => void }>(null);
+  const triggerClassName = isImmersive
+    ? `${navigationMenuTriggerStyle()} !bg-transparent text-slate-200 hover:!bg-white/10 hover:text-white focus:!bg-white/10 focus:text-white data-[state=open]:!bg-white/10 data-[state=open]:text-white`
+    : navigationMenuTriggerStyle();
 
   return (
     <>
       <Popover onOpenChange={() => ref.current?.toggle()}>
         <PopoverTrigger asChild>
-          <Button className="md:hidden" variant="ghost">
+          <Button
+            className={
+              isImmersive
+                ? 'md:hidden text-slate-100 hover:bg-white/10 hover:text-white'
+                : 'md:hidden'
+            }
+            variant="ghost"
+          >
             <MenuTriggerBread ref={ref} />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-dvw border-none">
+        <PopoverContent
+          className={
+            isImmersive
+              ? 'w-dvw border-white/10 bg-slate-950/90 text-slate-100 backdrop-blur-xl'
+              : 'w-dvw border-none'
+          }
+        >
           <ul className="text-sm">
             <li className="flex">
               <Link className="w-full py-4" href="/follow-up">
@@ -117,15 +152,12 @@ function NavMenu() {
       <NavigationMenu className="hidden md:flex">
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuLink
-              asChild
-              className={navigationMenuTriggerStyle()}
-            >
+            <NavigationMenuLink asChild className={triggerClassName}>
               <Link href="/follow-up">Follow-up</Link>
             </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>
+            <NavigationMenuTrigger className={triggerClassName}>
               <Link href="https://toys.ban12.com">Toys</Link>
             </NavigationMenuTrigger>
             <NavigationMenuContent>
@@ -143,18 +175,12 @@ function NavMenu() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuLink
-              asChild
-              className={navigationMenuTriggerStyle()}
-            >
+            <NavigationMenuLink asChild className={triggerClassName}>
               <Link href="https://shortcuts.ban12.com">Shortcuts</Link>
             </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuLink
-              asChild
-              className={navigationMenuTriggerStyle()}
-            >
+            <NavigationMenuLink asChild className={triggerClassName}>
               <Link href="/blog">Blog</Link>
             </NavigationMenuLink>
           </NavigationMenuItem>

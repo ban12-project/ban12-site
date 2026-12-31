@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   },
   transpilePackages: ['@repo/ui', '@repo/i18n', 'three'],
   cacheComponents: true,
+  partialPrefetching: true,
   reactCompiler: true,
   experimental: {
     useTypeScriptCli: true,
